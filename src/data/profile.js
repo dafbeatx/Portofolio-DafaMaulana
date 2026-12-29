@@ -10,10 +10,6 @@ export const profileData = {
     'Saya adalah seorang Guru Informatika, content creator, coder, serta dokumenter Mafindo Bogor. Fokus utama saya terletak pada desain visual dan pengembangan website untuk mendukung ekosistem pendidikan.',
     'Saya memiliki hasrat yang kuat untuk terus mengeksplorasi teknologi baru seperti Artificial Intelligence (A.I), coding, dan ethical hacking. Saya percaya bahwa pembelajaran seumur hidup adalah kunci untuk tetap relevan, seringkali mengasah keahlian hingga larut malam.',
   ],
-  quickStats: [
-    { value: '3+', label: 'Domain Keahlian (Edu/Tech/Art)' },
-    { value: '7+', label: 'Tools Utama Dikuasai' },
-  ],
   contacts: {
     email: 'Dafbeatx@gmail.com',
     whatsappNumber: '62895351251395',
@@ -33,17 +29,4 @@ export const profileData = {
       },
     ],
   },
-};
-
-export const skillsData = {
-  labels: [
-    'Video Editing',
-    'Photo Editing',
-    'Photography',
-    'MS Office',
-    'Canva',
-    'Web Dev',
-    'A.I. & Coding',
-  ],
-  data: [90, 85, 85, 95, 88, 75, 70],
 };
