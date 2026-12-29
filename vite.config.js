@@ -68,15 +68,19 @@ function localAdminPlugin() {
           if (aborted) return;
           try {
             const payload = JSON.parse(body);
-            if (typeof payload.code !== 'string' || !payload.code.includes('export const projects')) {
+            const isEducation = payload?.target === 'education';
+            const expectedMarker = isEducation ? 'export const educationList' : 'export const projects';
+            const relativeTarget = isEducation ? ['src', 'data', 'education.js'] : ['src', 'data', 'projects.js'];
+
+            if (typeof payload.code !== 'string' || !payload.code.includes(expectedMarker)) {
               res.statusCode = 400;
               res.setHeader('Content-Type', 'application/json');
-              res.end(JSON.stringify({ error: 'Format kode projects.js tidak valid.' }));
+              res.end(JSON.stringify({ error: 'Format kode data tidak valid.' }));
               return;
             }
 
             const rootDir = server.config.root;
-            const targetFile = path.resolve(rootDir, 'src', 'data', 'projects.js');
+            const targetFile = path.resolve(rootDir, ...relativeTarget);
             fs.writeFileSync(targetFile, payload.code, 'utf8');
 
             const savedImages = [];

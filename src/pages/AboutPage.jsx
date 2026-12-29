@@ -2,11 +2,14 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { profileData } from '../data/profile';
 import { useProjects } from '../context/ProjectsContext';
+import { useEducation } from '../context/EducationContext';
 import { SkillsRadarChart, ToolsBarChart } from '../components/SkillCharts';
 import { ScrollReveal } from '../components/LiveEditMotion';
+import { normalizeImageUrl } from '../utils/projectsSerializer';
 
 export default function AboutPage({ isDark }) {
   const { projects } = useProjects();
+  const { educationList } = useEducation();
 
   const stats = useMemo(() => {
     const uniqueTools = new Set();
@@ -82,11 +85,81 @@ export default function AboutPage({ isDark }) {
               </h2>
               <SkillsRadarChart isDark={isDark} />
               <p className="text-center text-xs text-stone-500 dark:text-stone-400 mt-3">
-                Dihitung otomatis dari jumlah proyek pada {stats.projectCount} karya aktif (otomatis berubah saat menambah proyek di /admin).
+                Dihitung otomatis dari {stats.projectCount} karya aktif (otomatis berubah saat menambah proyek di /admin).
               </p>
             </ScrollReveal>
           </div>
         </div>
+      </section>
+
+      {/* Pendidikan */}
+      <section className="py-14 bg-white/75 dark:bg-stone-950/50 border-b border-stone-200 dark:border-stone-800/80 transition-colors duration-500">
+        <ScrollReveal className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold text-stone-900 dark:text-white">Pendidikan</h2>
+            <p className="text-sm text-stone-600 dark:text-stone-400 mt-1">
+              Riwayat pendidikan formal yang dikelola melalui halaman admin.
+            </p>
+          </div>
+
+          {educationList.length === 0 ? (
+            <p className="text-sm text-stone-500 dark:text-stone-400 py-6 border-y border-stone-200 dark:border-stone-800">
+              Riwayat pendidikan belum ditambahkan.
+            </p>
+          ) : (
+            <div className="divide-y divide-stone-200 dark:divide-stone-800 border-y border-stone-200 dark:border-stone-800">
+              {educationList.map((edu) => {
+                const logoSrc = edu.logo ? normalizeImageUrl(edu.logo) : null;
+                const initial = (edu.institution || 'P').trim().charAt(0).toUpperCase();
+                return (
+                  <article
+                    key={edu.id}
+                    className="py-5 flex items-start gap-4"
+                  >
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 p-1.5 shrink-0 flex items-center justify-center overflow-hidden">
+                      {logoSrc ? (
+                        <img
+                          src={logoSrc}
+                          alt={`Logo ${edu.institution}`}
+                          width="56"
+                          height="56"
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-contain"
+                        />
+                      ) : (
+                        <span className="text-base font-bold text-indigo-600 dark:text-indigo-400">
+                          {initial}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                        <h3 className="text-base sm:text-lg font-bold text-stone-900 dark:text-white">
+                          {edu.institution}
+                        </h3>
+                        {edu.period && (
+                          <span className="text-xs font-medium text-indigo-600 dark:text-indigo-400 shrink-0">
+                            {edu.period}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-sm font-medium text-stone-700 dark:text-stone-300">
+                        {edu.degree}
+                      </p>
+                      {edu.description && (
+                        <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed pt-0.5">
+                          {edu.description}
+                        </p>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </ScrollReveal>
       </section>
 
       <section className="py-14 bg-stone-50 dark:bg-transparent transition-colors duration-500">

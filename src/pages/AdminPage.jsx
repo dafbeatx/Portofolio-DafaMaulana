@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useProjects } from '../context/ProjectsContext';
 import AdminLogin from '../components/AdminLogin';
+import AdminEducationSection from '../components/AdminEducationSection';
 import {
   extractYouTubeId,
   normalizeImageUrl,
@@ -105,6 +106,7 @@ export default function AdminPage() {
 
   const [auth, setAuth] = useState(null);
   const [checkingSession, setCheckingSession] = useState(true);
+  const [activeTab, setActiveTab] = useState('projects');
   const [form, setForm] = useState(emptyForm);
   const [slugTouched, setSlugTouched] = useState(false);
   const [pendingImages, setPendingImages] = useState(loadPendingImages);
@@ -546,21 +548,21 @@ export default function AdminPage() {
               Login: {auth.label}
             </p>
             <h1 className="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white">
-              Kelola &amp; Tambah Proyek
+              Kelola Konten Portofolio
             </h1>
             <p className="text-sm text-stone-600 dark:text-stone-400 mt-1">
               {auth.mode === 'totp'
-                ? 'Terhubung via Vercel API: setiap simpan/hapus langsung meng-upload gambar terkompresi dan memperbarui GitHub (0% Supabase).'
-                : 'Mode Dev Lokal aktif: perubahan otomatis tersimpan ke file src/data/projects.js.'}
+                ? 'Terhubung via Vercel API: setiap simpan/hapus langsung meng-upload aset terkompresi dan memperbarui GitHub (0% Supabase).'
+                : 'Mode Dev Lokal aktif: perubahan otomatis tersimpan ke file data lokal.'}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
             <Link
-              to="/proyek"
+              to={activeTab === 'education' ? '/tentang' : '/proyek'}
               className="inline-flex items-center min-h-11 px-4 py-2 rounded-lg border border-stone-300 dark:border-stone-700 text-sm font-semibold text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800"
             >
-              Lihat Galeri
+              {activeTab === 'education' ? 'Lihat Tentang & Data' : 'Lihat Galeri'}
             </Link>
             <button
               type="button"
@@ -572,6 +574,43 @@ export default function AdminPage() {
           </div>
         </header>
 
+        <div role="tablist" aria-label="Bagian admin" className="flex gap-2">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'projects'}
+            onClick={() => setActiveTab('projects')}
+            className={
+              activeTab === 'projects'
+                ? 'min-h-11 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold transition-colors'
+                : 'min-h-11 px-4 py-2 rounded-lg border border-stone-300 dark:border-stone-700 text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors'
+            }
+          >
+            Proyek ({projects.length})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'education'}
+            onClick={() => setActiveTab('education')}
+            className={
+              activeTab === 'education'
+                ? 'min-h-11 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold transition-colors'
+                : 'min-h-11 px-4 py-2 rounded-lg border border-stone-300 dark:border-stone-700 text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors'
+            }
+          >
+            Pendidikan &amp; Logo
+          </button>
+        </div>
+
+        {activeTab === 'education' ? (
+          <AdminEducationSection
+            auth={auth}
+            isDevServer={isDevServer}
+            onSessionExpired={() => setAuth(null)}
+          />
+        ) : (
+          <>
         {statusMsg && (
           <div role="status" aria-live="polite" className={`p-3.5 rounded-lg text-sm border ${statusStyle}`}>
             {statusMsg.text}
@@ -1105,6 +1144,8 @@ export default function AdminPage() {
             ))}
           </div>
         </section>
+          </>
+        )}
       </div>
     </div>
   );

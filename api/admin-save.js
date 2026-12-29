@@ -1,6 +1,19 @@
 import path from 'node:path';
 import { readJsonBody, verifySessionRequest } from './_lib/auth.js';
 
+const TARGET_CONFIG = {
+  projects: {
+    repoPath: 'src/data/projects.js',
+    requiredMarker: 'export const projects',
+    defaultMessage: 'admin: perbarui daftar proyek portofolio',
+  },
+  education: {
+    repoPath: 'src/data/education.js',
+    requiredMarker: 'export const educationList',
+    defaultMessage: 'admin: perbarui riwayat pendidikan',
+  },
+};
+
 async function githubUpsertFile({ owner, repo, branch, token, repoPath, base64Content, message }) {
   const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${repoPath}`;
   const headers = {
@@ -63,8 +76,11 @@ export default async function handler(req, res) {
 
   try {
     const payload = await readJsonBody(req, 5 * 1024 * 1024);
-    if (typeof payload.code !== 'string' || !payload.code.includes('export const projects')) {
-      res.status(400).json({ error: 'Format kode projects.js tidak valid.' });
+    const targetKey = payload?.target === 'education' ? 'education' : 'projects';
+    const targetCfg = TARGET_CONFIG[targetKey];
+
+    if (typeof payload.code !== 'string' || !payload.code.includes(targetCfg.requiredMarker)) {
+      res.status(400).json({ error: `Format kode ${targetCfg.repoPath} tidak valid.` });
       return;
     }
 
@@ -90,9 +106,9 @@ export default async function handler(req, res) {
       repo,
       branch,
       token: githubToken,
-      repoPath: 'src/data/projects.js',
+      repoPath: targetCfg.repoPath,
       base64Content: Buffer.from(payload.code, 'utf8').toString('base64'),
-      message: payload.commitMessage || 'admin: perbarui daftar proyek portofolio',
+      message: payload.commitMessage || targetCfg.defaultMessage,
     });
 
     res.status(200).json({
