@@ -1,185 +1,254 @@
 /**
  * DAFTAR KARYA / PROYEK PORTOFOLIO
  *
- * Cara menambahkan karya baru:
- * 1. Salin salah satu blok objek di dalam array `projects` di bawah.
- * 2. Ubah `id` (angka unik) dan `slug` (huruf kecil tanpa spasi, contoh: "foto-kegiatan-sekolah").
- * 3. Pilih `category`: "video" | "web" (atau tambah kategori baru di `projectCategories`).
- * 4. Isi media/tautan yang tersedia:
- *    - `image`: path thumbnail/foto di `public/Picture/`, misal "Picture/nama-thumbnail.png"
- *    - `youtubeId`: ID video YouTube (misal "6PHsYmT0fXA")
- *    - `link`: URL website live jika proyek berupa web
- *    - `repoUrl`: URL GitHub jika ingin menampilkan tautan repositori
- * 5. `caseStudy` opsional (mengikuti struktur Context/Goals, Problem, Solusi/Proses, Deliverables, Tantangan & Dampak).
+ * File ini dapat diedit manual atau diperbarui otomatis melalui halaman /#/admin.
  */
 
 export const projectCategories = [
-  { id: 'all', label: 'Semua' },
-  { id: 'web', label: 'Web & App' },
-  { id: 'video', label: 'Video' },
-  { id: 'foto', label: 'Foto' },
+  {
+    "id": "all",
+    "label": "Semua"
+  },
+  {
+    "id": "web",
+    "label": "Web & App"
+  },
+  {
+    "id": "video",
+    "label": "Video"
+  },
+  {
+    "id": "foto",
+    "label": "Foto"
+  }
 ];
 
 export const projects = [
   {
-    id: 4,
-    slug: 'smart-absensi-guru',
-    title: 'Smart Absensi Guru (SAGA Terpadu)',
-    category: 'web',
-    categoryLabel: 'Web & Mobile App',
-    desc: 'Platform presensi digital dan manajemen akademik guru dengan validasi ganda GPS Geofencing dan QR Code poster, persetujuan izin multi-role, serta sinkronisasi real-time lintas perangkat.',
-    tech: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase', 'Leaflet GPS', 'Capacitor', 'Electron'],
-    youtubeId: null,
-    youtubeUrl: null,
-    image: 'Picture/thumb-saga-absensi.jpg',
-    link: null,
-    repoUrl: 'https://github.com/dafbeatx/Smart-Absensi-Guru',
-    caseStudy: {
-      role: 'Lead Developer & UI/UX Designer',
-      goals: 'Menghadirkan sistem presensi guru dan layanan perizinan sekolah yang cepat, tervalidasi lokasi, dan tersinkronisasi real-time antara HP guru, laptop operator, dan dashboard kepala sekolah.',
-      context: 'Dikembangkan untuk SMP Terpadu Al-Ittihadiyah dan SMA Terpadu As Salaam guna mengelola presensi harian tenaga pendidik, pengajuan izin/cuti/dinas luar, serta rekap laporan kedisiplinan sekolah.',
-      problem: 'Rekap kehadiran manual memakan waktu administrasi, sementara absensi berbasis GPS tunggal sering terkendala akurasi di area pintu masuk sekolah dan keterlambatan sinkronisasi status izin antar perangkat.',
-      problemSource: 'Diperoleh dari pengamatan langsung terhadap alur koordinasi harian antara guru, operator tata usaha, dan pimpinan sekolah.',
-      framework: 'User-Centered Multi-Role Design (Pemetaan 3 Peran: Guru, Kepala Sekolah, Admin -> Desain Validasi Ganda GPS & QR -> Implementasi Cloud Real-Time)',
-      userNeeds: [
-        'Guru perlu melakukan presensi cepat dari HP dan mengajukan izin atau dinas luar beserta lampiran surat PDF.',
-        'Kepala Sekolah perlu melihat ikhtisar kehadiran harian dan menyetujui pengajuan izin dalam satu dashboard.',
-        'Admin atau operator perlu mengelola master data guru, pengaturan jam kerja, geofence, serta mengunduh rekap laporan PDF/Excel.',
+    "id": 5,
+    "slug": "terimakasih-guruku-dan-orangtuaku-smp-terpadu-al-ittihadiyah",
+    "title": "Terimakasih Guruku dan Orangtuaku | SMP Terpadu Al-Ittihadiyah",
+    "category": "video",
+    "categoryLabel": "Video",
+    "desc": "Video ini merangkum momen perpisahan dan rasa terima kasih bagi siswa kelas IX SMP Terpadu Al-Ittihadiyah Bogor, diawali dengan pesan serta nasihat dari para guru dan ustaz mengenai pentingnya terus menuntut ilmu, menjaga adab, salat, dan akhlak mulia. Selanjutnya, tayangan memperlihatkan keseharian siswa di lingkungan sekolah, obrolan santai, dan sesi foto bersama sebelum beralih ke ungkapan terima kasih, permohonan maaf, serta doa untuk orang tua, lalu ditutup dengan bagian bloopers yang ringan.",
+    "tech": [
+      "Capcut",
+      "Canon 650D",
+      "Canva",
+      "ChatGPT"
+    ],
+    "youtubeId": "ftfCttASaII",
+    "youtubeUrl": "https://www.youtube.com/watch?v=ftfCttASaII",
+    "image": null,
+    "gallery": [],
+    "link": null,
+    "repoUrl": null,
+    "caseStudy": {
+      "role": "Video Producer",
+      "goals": "Merekam momen perpisahan kelas IX, menyampaikan rasa terima kasih kepada guru dan orang tua, serta menampilkan nasihat tentang ilmu, adab, salat, dan akhlak",
+      "context": "SMP Terpadu Al-Ittihadiyah Bogor, kelas IX menjelang akhir tahun ajaran, siswa mengadakan acara perpisahan",
+      "problem": "Tidak ada dokumentasi terstruktur yang menggabungkan pesan guru, kegiatan sehari-hari siswa, dan ungkapan terima kasih dalam satu video",
+      "problemSource": "Deskripsi proyek menyebutkan kebutuhan merangkum momen perpisahan dan pesan nasihat",
+      "framework": "Alur storytelling: pembukaan dengan pesan guru, tampilan keseharian siswa, sesi foto bersama, ungkapan terima kasih dan doa, diakhiri dengan bloopers",
+      "userNeeds": [
+        "Siswa ingin mengabadikan kenangan perpisahan",
+        "Guru dan orang tua mengharapkan pesan penghargaan yang jelas",
+        "Penonton membutuhkan video yang mudah dipahami dan mengalir"
       ],
-      requirements: [
-        'Mesin presensi validasi ganda: Geofence GPS (Leaflet) dan Door Poster QR Mode (html5-qrcode) dengan koreksi format koordinat otomatis.',
-        'Akses berbasis peran (Guru, Kepsek, Admin) dengan Supabase PostgreSQL Row Level Security (RLS).',
-        'Dukungan lintas platform: Web PWA, aplikasi Android (Capacitor), dan aplikasi Desktop Windows (Electron).',
+      "requirements": [
+        "Rekaman video dengan Canon 650D",
+        "Pengeditan menggunakan Capcut dan Canva",
+        "Naskah atau teks bantuan dari ChatGPT"
       ],
-      solution: 'Merancang alur presensi validasi ganda dengan mode Door Poster QR ber-buffer radius agar guru tidak terhambat di gerbang sambil tetap mencatat koordinat GPS asli ke database, dilengkapi layanan pengajuan izin dengan pratinjau surat tugas serta sinkronisasi notifikasi lintas perangkat.',
-      deliverables: [
-        {
-          title: 'Dashboard Pimpinan & Rekapitulasi Kehadiran',
-          desc: 'Tampilan Kepala Sekolah untuk memantau jumlah guru hadir, status dinas luar, jam masuk, dan mengunduh rekap laporan PDF.',
-          image: 'Picture/saga-dashboard.png',
-        },
-        {
-          title: 'Layanan Pengajuan Izin & Pratinjau Surat Tugas',
-          desc: 'Formulir pengajuan izin, sakit, atau dinas luar bagi guru dilengkapi status verifikasi dan pratinjau surat tugas terlampir.',
-          image: 'Picture/saga-leave-permit.png',
-        },
-        {
-          title: 'Engine Presensi GPS + QR & Build Multi-Platform',
-          desc: 'Integrasi geofencing Leaflet, pemindai QR poster gerbang, serta distribusi aplikasi sebagai Web PWA, Android APK, dan Desktop Electron.',
-        },
-      ],
-      challenge: 'Variasi akurasi GPS antar perangkat HP di area gerbang sekolah dan menjaga notifikasi serta foto profil tetap konsisten antara desktop dan ponsel. Diatasi dengan buffer Door Poster QR yang tetap merekam koordinat asli dan sinkronisasi state terpusat di Supabase.',
-      impact: 'Menyatukan proses presensi harian, pengajuan dan verifikasi izin, serta rekap laporan sekolah ke dalam satu platform resmi untuk SMP Terpadu Al-Ittihadiyah dan SMA Terpadu As Salaam.',
-    },
+      "solution": "Mengumpulkan footage dari kegiatan kelas, merekam pesan guru dan ustaz, menyusun naskah dengan ChatGPT, mengedit seluruh materi di Capcut, menambahkan grafis dari Canva, serta menyisipkan bloopers untuk menutup video",
+      "deliverables": [],
+      "challenge": "Koordinasi jadwal rekaman dengan guru dan siswa, keterbatasan waktu pengeditan, serta menjaga konsistensi visual dengan peralatan yang tersedia",
+      "impact": "Video diputar pada acara perpisahan, menimbulkan respon emosional positif, menjadi arsip kenangan bagi siswa kelas IX dan keluarga mereka"
+    }
   },
   {
-    id: 3,
-    slug: 'nawasena',
-    title: 'Nawasena',
-    category: 'web',
-    categoryLabel: 'Web & EdTech',
-    desc: 'Platform manajemen pendidikan terpadu (berawal dari Website Input Nilai) dengan ekstraksi nilai OCR/Excel, pengawasan ujian via Telegram, dan kuis kelas interaktif 2D berbasis Phaser.',
-    tech: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind CSS', 'Phaser', 'Tesseract.js', 'Telegram Bot'],
-    youtubeId: null,
-    youtubeUrl: null,
-    image: 'Picture/thumb-nawasena.jpg',
-    link: 'https://web-input-nilai.vercel.app/',
-    repoUrl: 'https://github.com/dafbeatx/Web-Input-Nilai',
-    caseStudy: {
-      role: 'Full-Stack Developer & Product Designer',
-      goals: 'Menyatukan pengolahan nilai guru, pengawasan ujian daring, dan pembelajaran interaktif siswa dalam satu aplikasi web yang dapat diakses dari HP, laptop, maupun Smart Board.',
-      context: 'Nawasena (GradeMaster OS) berevolusi dari proyek Website Input Nilai menjadi platform manajemen pembelajaran (LMS) berbasis Next.js App Router, Supabase, pipeline OCR, serta ruang kelas interaktif 2D.',
-      problem: 'Pengolahan nilai manual dari dokumen fisik atau spreadsheet rawan salah ketik dan menyita waktu, sementara ujian online memerlukan pemantauan koneksi siswa serta pengecekan kemiripan jawaban esai.',
-      problemSource: 'Berangkat dari pengalaman langsung sebagai Guru Informatika saat mengelola penilaian siswa, ujian kelas, dan kebutuhan media belajar yang lebih interaktif.',
-      framework: 'Iterative Product Design & Prototyping (Observasi Alur Mengajar -> Pemetaan Kebutuhan Guru & Siswa -> Pengembangan Modul Bertahap)',
-      userNeeds: [
-        'Guru membutuhkan cara cepat mengimpor data nilai dari Excel/SPSS atau memindai dokumen nilai.',
-        'Pengawas ujian membutuhkan notifikasi status koneksi peserta dan deteksi kemiripan jawaban secara efisien.',
-        'Siswa membutuhkan pengalaman kuis dan materi belajar yang responsif di smartphone maupun papan interaktif kelas.',
+    "id": 4,
+    "slug": "smart-absensi-guru",
+    "title": "Smart Absensi Guru (SAGA Terpadu)",
+    "category": "web",
+    "categoryLabel": "Web & Mobile App",
+    "desc": "Platform presensi digital dan manajemen akademik guru dengan validasi ganda GPS Geofencing dan QR Code poster, persetujuan izin multi-role, serta sinkronisasi real-time lintas perangkat.",
+    "tech": [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Supabase",
+      "Leaflet GPS",
+      "Capacitor",
+      "Electron"
+    ],
+    "youtubeId": null,
+    "youtubeUrl": null,
+    "image": "Picture/thumb-saga-absensi.jpg",
+    "link": null,
+    "repoUrl": "https://github.com/dafbeatx/Smart-Absensi-Guru",
+    "caseStudy": {
+      "role": "Lead Developer & UI/UX Designer",
+      "goals": "Menghadirkan sistem presensi guru dan layanan perizinan sekolah yang cepat, tervalidasi lokasi, dan tersinkronisasi real-time antara HP guru, laptop operator, dan dashboard kepala sekolah.",
+      "context": "Dikembangkan untuk SMP Terpadu Al-Ittihadiyah dan SMA Terpadu As Salaam guna mengelola presensi harian tenaga pendidik, pengajuan izin/cuti/dinas luar, serta rekap laporan kedisiplinan sekolah.",
+      "problem": "Rekap kehadiran manual memakan waktu administrasi, sementara absensi berbasis GPS tunggal sering terkendala akurasi di area pintu masuk sekolah dan keterlambatan sinkronisasi status izin antar perangkat.",
+      "problemSource": "Diperoleh dari pengamatan langsung terhadap alur koordinasi harian antara guru, operator tata usaha, dan pimpinan sekolah.",
+      "framework": "User-Centered Multi-Role Design (Pemetaan 3 Peran: Guru, Kepala Sekolah, Admin -> Desain Validasi Ganda GPS & QR -> Implementasi Cloud Real-Time)",
+      "userNeeds": [
+        "Guru perlu melakukan presensi cepat dari HP dan mengajukan izin atau dinas luar beserta lampiran surat PDF.",
+        "Kepala Sekolah perlu melihat ikhtisar kehadiran harian dan menyetujui pengajuan izin dalam satu dashboard.",
+        "Admin atau operator perlu mengelola master data guru, pengaturan jam kerja, geofence, serta mengunduh rekap laporan PDF/Excel."
       ],
-      requirements: [
-        'Pipeline parser Excel/SPSS dan OCR (Tesseract.js) untuk ekstraksi dokumen nilai.',
-        'Webhook Telegram Bot (Telegraf) untuk heartbeat monitoring ujian serta sistem notifikasi.',
-        'Integrasi Phaser untuk mode pembelajaran & kuis kelas 2D dengan autentikasi dan RLS Supabase.',
+      "requirements": [
+        "Mesin presensi validasi ganda: Geofence GPS (Leaflet) dan Door Poster QR Mode (html5-qrcode) dengan koreksi format koordinat otomatis.",
+        "Akses berbasis peran (Guru, Kepsek, Admin) dengan Supabase PostgreSQL Row Level Security (RLS).",
+        "Dukungan lintas platform: Web PWA, aplikasi Android (Capacitor), dan aplikasi Desktop Windows (Electron)."
       ],
-      solution: 'Membangun aplikasi web Next.js yang memisahkan alur kerja guru dan siswa, mengintegrasikan Tesseract.js untuk ekstraksi dokumen, Telegram Bot untuk monitoring ujian real-time, serta modul kuis ruang kelas 2D dengan Phaser.',
-      deliverables: [
+      "solution": "Merancang alur presensi validasi ganda dengan mode Door Poster QR ber-buffer radius agar guru tidak terhambat di gerbang sambil tetap mencatat koordinat GPS asli ke database, dilengkapi layanan pengajuan izin dengan pratinjau surat tugas serta sinkronisasi notifikasi lintas perangkat.",
+      "deliverables": [
         {
-          title: 'Identitas Visual & Logo Resmi Nawasena',
-          desc: 'Aset logo Nawasena yang diterapkan pada halaman utama aplikasi, ikon PWA, dan identitas visual produk.',
-          image: 'Picture/nawasena-logo.png',
+          "title": "Dashboard Pimpinan & Rekapitulasi Kehadiran",
+          "desc": "Tampilan Kepala Sekolah untuk memantau jumlah guru hadir, status dinas luar, jam masuk, dan mengunduh rekap laporan PDF.",
+          "image": "Picture/saga-dashboard.png"
         },
         {
-          title: 'Aplikasi Web Next.js & Integrasi Supabase RLS',
-          desc: 'Antarmuka pengolahan nilai, manajemen kelas, dan kontrol akses berbasis peran yang dideploy di Vercel.',
+          "title": "Layanan Pengajuan Izin & Pratinjau Surat Tugas",
+          "desc": "Formulir pengajuan izin, sakit, atau dinas luar bagi guru dilengkapi status verifikasi dan pratinjau surat tugas terlampir.",
+          "image": "Picture/saga-leave-permit.png"
         },
         {
-          title: 'Modul OCR, Proctoring Telegram & Ruang Belajar 2D',
-          desc: 'Fitur ekstraksi dokumen nilai, notifikasi pengawasan ujian via Telegram, serta kuis interaktif berbasis Phaser.',
-        },
+          "title": "Engine Presensi GPS + QR & Build Multi-Platform",
+          "desc": "Integrasi geofencing Leaflet, pemindai QR poster gerbang, serta distribusi aplikasi sebagai Web PWA, Android APK, dan Desktop Electron."
+        }
       ],
-      challenge: 'Menjaga antarmuka tetap mudah dioperasikan di layar yang sangat beragam (HP Android, PC Windows, hingga Smart Board) sembari menangani banyak integrasi API. Diatasi dengan pemisahan layer komponen UI, deteksi perangkat, dan kontrol akses yang jelas.',
-      impact: 'Menggabungkan alur input nilai guru, pengawasan ujian, dan aktivitas belajar interaktif ke dalam satu platform web yang aktif digunakan dan terus dikembangkan.',
-    },
+      "challenge": "Variasi akurasi GPS antar perangkat HP di area gerbang sekolah dan menjaga notifikasi serta foto profil tetap konsisten antara desktop dan ponsel. Diatasi dengan buffer Door Poster QR yang tetap merekam koordinat asli dan sinkronisasi state terpusat di Supabase.",
+      "impact": "Menyatukan proses presensi harian, pengajuan dan verifikasi izin, serta rekap laporan sekolah ke dalam satu platform resmi untuk SMP Terpadu Al-Ittihadiyah dan SMA Terpadu As Salaam."
+    }
   },
   {
-    id: 1,
-    slug: 'video-hari-santri',
-    title: 'Video Hari Santri',
-    category: 'video',
-    categoryLabel: 'Video',
-    desc: 'Dokumentasi visual peringatan Hari Santri Nasional yang menangkap kekhidmatan upacara, kemeriahan perayaan, serta semangat para santri dalam menjaga tradisi.',
-    tech: ['Capcut', 'Nikon D3100'],
-    youtubeId: 'rR6xw9Fztng?si=BP7vmApm2hEVIixJ',
-    youtubeUrl: 'https://www.youtube.com/watch?v=rR6xw9Fztng',
-    image: null,
-    link: null,
-    repoUrl: null,
-    caseStudy: {
-      role: 'Videografer & Video Editor',
-      goals: 'Menghasilkan video rekap yang merangkum suasana khidmat upacara dan semarak kegiatan santri dalam satu alur cerita.',
-      context: 'Liputan dokumentasi peringatan Hari Santri Nasional untuk mengabadikan rangkaian upacara hingga suasana perayaan bersama para santri.',
-      problem: 'Acara berlangsung di beberapa titik dengan momen spontan yang cepat berlalu, sehingga perlu alur visual yang runtut agar penonton tetap merasakan suasana acara.',
-      problemSource: 'Kebutuhan dokumentasi sekolah untuk mengarsipkan momen tahunan secara rapi dan mudah dibagikan.',
-      framework: 'Alur Produksi Dokumenter (Persiapan Shot List -> Pengambilan Gambar Lapangan -> Penyuntingan Ritme & Warna -> Publikasi)',
-      solution: 'Mengambil variasi shot lebar suasana lapangan dan close-up ekspresi peserta menggunakan Nikon D3100, lalu menyusun ritme transisi dan warna di CapCut.',
-      deliverables: [
-        'Pengambilan gambar acara lapangan (Nikon D3100)',
-        'Penyuntingan video highlight dan penyesuaian warna (CapCut)',
-        'Publikasi video dokumentasi di kanal YouTube',
+    "id": 3,
+    "slug": "nawasena",
+    "title": "Nawasena",
+    "category": "web",
+    "categoryLabel": "Web & EdTech",
+    "desc": "Platform manajemen pendidikan terpadu (berawal dari Website Input Nilai) dengan ekstraksi nilai OCR/Excel, pengawasan ujian via Telegram, dan kuis kelas interaktif 2D berbasis Phaser.",
+    "tech": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "Tailwind CSS",
+      "Phaser",
+      "Tesseract.js",
+      "Telegram Bot"
+    ],
+    "youtubeId": null,
+    "youtubeUrl": null,
+    "image": "Picture/thumb-nawasena.jpg",
+    "link": "https://web-input-nilai.vercel.app/",
+    "repoUrl": "https://github.com/dafbeatx/Web-Input-Nilai",
+    "caseStudy": {
+      "role": "Full-Stack Developer & Product Designer",
+      "goals": "Menyatukan pengolahan nilai guru, pengawasan ujian daring, dan pembelajaran interaktif siswa dalam satu aplikasi web yang dapat diakses dari HP, laptop, maupun Smart Board.",
+      "context": "Nawasena (GradeMaster OS) berevolusi dari proyek Website Input Nilai menjadi platform manajemen pembelajaran (LMS) berbasis Next.js App Router, Supabase, pipeline OCR, serta ruang kelas interaktif 2D.",
+      "problem": "Pengolahan nilai manual dari dokumen fisik atau spreadsheet rawan salah ketik dan menyita waktu, sementara ujian online memerlukan pemantauan koneksi siswa serta pengecekan kemiripan jawaban esai.",
+      "problemSource": "Berangkat dari pengalaman langsung sebagai Guru Informatika saat mengelola penilaian siswa, ujian kelas, dan kebutuhan media belajar yang lebih interaktif.",
+      "framework": "Iterative Product Design & Prototyping (Observasi Alur Mengajar -> Pemetaan Kebutuhan Guru & Siswa -> Pengembangan Modul Bertahap)",
+      "userNeeds": [
+        "Guru membutuhkan cara cepat mengimpor data nilai dari Excel/SPSS atau memindai dokumen nilai.",
+        "Pengawas ujian membutuhkan notifikasi status koneksi peserta dan deteksi kemiripan jawaban secara efisien.",
+        "Siswa membutuhkan pengalaman kuis dan materi belajar yang responsif di smartphone maupun papan interaktif kelas."
       ],
-      challenge: 'Menjaga konsistensi pencahayaan dan audio lapangan di area terbuka tanpa mengganggu jalannya upacara.',
-      impact: 'Menjadi arsip dokumentasi visual kegiatan Hari Santri yang dapat dibagikan ulang ke siswa, guru, dan masyarakat.',
-    },
+      "requirements": [
+        "Pipeline parser Excel/SPSS dan OCR (Tesseract.js) untuk ekstraksi dokumen nilai.",
+        "Webhook Telegram Bot (Telegraf) untuk heartbeat monitoring ujian serta sistem notifikasi.",
+        "Integrasi Phaser untuk mode pembelajaran & kuis kelas 2D dengan autentikasi dan RLS Supabase."
+      ],
+      "solution": "Membangun aplikasi web Next.js yang memisahkan alur kerja guru dan siswa, mengintegrasikan Tesseract.js untuk ekstraksi dokumen, Telegram Bot untuk monitoring ujian real-time, serta modul kuis ruang kelas 2D dengan Phaser.",
+      "deliverables": [
+        {
+          "title": "Identitas Visual & Logo Resmi Nawasena",
+          "desc": "Aset logo Nawasena yang diterapkan pada halaman utama aplikasi, ikon PWA, dan identitas visual produk.",
+          "image": "Picture/nawasena-logo.png"
+        },
+        {
+          "title": "Aplikasi Web Next.js & Integrasi Supabase RLS",
+          "desc": "Antarmuka pengolahan nilai, manajemen kelas, dan kontrol akses berbasis peran yang dideploy di Vercel."
+        },
+        {
+          "title": "Modul OCR, Proctoring Telegram & Ruang Belajar 2D",
+          "desc": "Fitur ekstraksi dokumen nilai, notifikasi pengawasan ujian via Telegram, serta kuis interaktif berbasis Phaser."
+        }
+      ],
+      "challenge": "Menjaga antarmuka tetap mudah dioperasikan di layar yang sangat beragam (HP Android, PC Windows, hingga Smart Board) sembari menangani banyak integrasi API. Diatasi dengan pemisahan layer komponen UI, deteksi perangkat, dan kontrol akses yang jelas.",
+      "impact": "Menggabungkan alur input nilai guru, pengawasan ujian, dan aktivitas belajar interaktif ke dalam satu platform web yang aktif digunakan dan terus dikembangkan."
+    }
   },
   {
-    id: 2,
-    slug: 'video-dokumenter-kkn',
-    title: 'Video Dokumenter KKN',
-    category: 'video',
-    categoryLabel: 'Video',
-    desc: 'Dokumentasi lapangan kegiatan pengabdian masyarakat di Desa Curug, Jasinga, Bogor.',
-    tech: ['Capcut', 'Nikon D3100', 'Canva'],
-    youtubeId: '6PHsYmT0fXA',
-    youtubeUrl: 'https://www.youtube.com/watch?v=6PHsYmT0fXA',
-    image: null,
-    link: null,
-    repoUrl: null,
-    caseStudy: {
-      role: 'Dokumenter Lapangan, Editor & Desainer Grafis Pendukung',
-      goals: 'Merangkum rekam jejak program kerja KKN dan kolaborasi dengan warga Desa Curug menjadi satu video dokumenter yang informatif.',
-      context: 'Video dokumenter pengabdian masyarakat selama program KKN di Desa Curug, Kecamatan Jasinga, Kabupaten Bogor.',
-      problem: 'Banyak program kerja berjalan sepanjang masa KKN; tanpa rangkuman visual yang terstruktur, cerita keterlibatan warga dan hasil kegiatan sulit tersampaikan dalam satu video.',
-      problemSource: 'Kebutuhan laporan visual tim KKN untuk mendokumentasikan kegiatan di masyarakat secara utuh.',
-      framework: 'Storytelling Dokumenter Lapangan (Klasifikasi Klip Program -> Desain Grafis Pengantar -> Penyuntingan Narasi Visual)',
-      solution: 'Mengelompokkan rekaman berdasarkan alur kegiatan di desa, menambahkan elemen grafis pengantar dari Canva, dan menyunting alur cerita di CapCut.',
-      deliverables: [
-        'Dokumentasi foto dan video aktivitas harian bersama warga',
-        'Aset grafis judul dan keterangan lokasi (Canva)',
-        'Video dokumenter utuh siap tayang di YouTube',
+    "id": 1,
+    "slug": "video-hari-santri",
+    "title": "Video Hari Santri",
+    "category": "video",
+    "categoryLabel": "Video",
+    "desc": "Dokumentasi visual peringatan Hari Santri Nasional yang menangkap kekhidmatan upacara, kemeriahan perayaan, serta semangat para santri dalam menjaga tradisi.",
+    "tech": [
+      "Capcut",
+      "Nikon D3100"
+    ],
+    "youtubeId": "rR6xw9Fztng?si=BP7vmApm2hEVIixJ",
+    "youtubeUrl": "https://www.youtube.com/watch?v=rR6xw9Fztng",
+    "image": null,
+    "link": null,
+    "repoUrl": null,
+    "caseStudy": {
+      "role": "Videografer & Video Editor",
+      "goals": "Menghasilkan video rekap yang merangkum suasana khidmat upacara dan semarak kegiatan santri dalam satu alur cerita.",
+      "context": "Liputan dokumentasi peringatan Hari Santri Nasional untuk mengabadikan rangkaian upacara hingga suasana perayaan bersama para santri.",
+      "problem": "Acara berlangsung di beberapa titik dengan momen spontan yang cepat berlalu, sehingga perlu alur visual yang runtut agar penonton tetap merasakan suasana acara.",
+      "problemSource": "Kebutuhan dokumentasi sekolah untuk mengarsipkan momen tahunan secara rapi dan mudah dibagikan.",
+      "framework": "Alur Produksi Dokumenter (Persiapan Shot List -> Pengambilan Gambar Lapangan -> Penyuntingan Ritme & Warna -> Publikasi)",
+      "solution": "Mengambil variasi shot lebar suasana lapangan dan close-up ekspresi peserta menggunakan Nikon D3100, lalu menyusun ritme transisi dan warna di CapCut.",
+      "deliverables": [
+        "Pengambilan gambar acara lapangan (Nikon D3100)",
+        "Penyuntingan video highlight dan penyesuaian warna (CapCut)",
+        "Publikasi video dokumentasi di kanal YouTube"
       ],
-      challenge: 'Menyaring rekaman berjam-jam di lapangan menjadi cerita berdurasi ringkas yang tetap mewakili seluruh program.',
-      impact: 'Mendokumentasikan rekam jejak pengabdian tim KKN dan interaksi bersama warga Desa Curug.',
-    },
+      "challenge": "Menjaga konsistensi pencahayaan dan audio lapangan di area terbuka tanpa mengganggu jalannya upacara.",
+      "impact": "Menjadi arsip dokumentasi visual kegiatan Hari Santri yang dapat dibagikan ulang ke siswa, guru, dan masyarakat."
+    }
   },
+  {
+    "id": 2,
+    "slug": "video-dokumenter-kkn",
+    "title": "Video Dokumenter KKN",
+    "category": "video",
+    "categoryLabel": "Video",
+    "desc": "Dokumentasi lapangan kegiatan pengabdian masyarakat di Desa Curug, Jasinga, Bogor.",
+    "tech": [
+      "Capcut",
+      "Nikon D3100",
+      "Canva"
+    ],
+    "youtubeId": "6PHsYmT0fXA",
+    "youtubeUrl": "https://www.youtube.com/watch?v=6PHsYmT0fXA",
+    "image": null,
+    "link": null,
+    "repoUrl": null,
+    "caseStudy": {
+      "role": "Dokumenter Lapangan, Editor & Desainer Grafis Pendukung",
+      "goals": "Merangkum rekam jejak program kerja KKN dan kolaborasi dengan warga Desa Curug menjadi satu video dokumenter yang informatif.",
+      "context": "Video dokumenter pengabdian masyarakat selama program KKN di Desa Curug, Kecamatan Jasinga, Kabupaten Bogor.",
+      "problem": "Banyak program kerja berjalan sepanjang masa KKN; tanpa rangkuman visual yang terstruktur, cerita keterlibatan warga dan hasil kegiatan sulit tersampaikan dalam satu video.",
+      "problemSource": "Kebutuhan laporan visual tim KKN untuk mendokumentasikan kegiatan di masyarakat secara utuh.",
+      "framework": "Storytelling Dokumenter Lapangan (Klasifikasi Klip Program -> Desain Grafis Pengantar -> Penyuntingan Narasi Visual)",
+      "solution": "Mengelompokkan rekaman berdasarkan alur kegiatan di desa, menambahkan elemen grafis pengantar dari Canva, dan menyunting alur cerita di CapCut.",
+      "deliverables": [
+        "Dokumentasi foto dan video aktivitas harian bersama warga",
+        "Aset grafis judul dan keterangan lokasi (Canva)",
+        "Video dokumenter utuh siap tayang di YouTube"
+      ],
+      "challenge": "Menyaring rekaman berjam-jam di lapangan menjadi cerita berdurasi ringkas yang tetap mewakili seluruh program.",
+      "impact": "Mendokumentasikan rekam jejak pengabdian tim KKN dan interaksi bersama warga Desa Curug."
+    }
+  }
 ];
