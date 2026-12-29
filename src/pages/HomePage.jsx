@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { profileData } from '../data/profile';
 import { useProjects } from '../context/ProjectsContext';
-import { normalizeImageUrl } from '../utils/projectsSerializer';
+import { getYouTubeThumbnail, normalizeImageUrl } from '../utils/projectsSerializer';
 
 export default function HomePage() {
   const { projects } = useProjects();
@@ -76,7 +76,9 @@ export default function HomePage() {
 
           <div className="divide-y divide-stone-200 dark:divide-stone-800">
             {featured.map((project) => {
-              const coverImage = project.image ? normalizeImageUrl(project.image) : null;
+              const customCover = project.image ? normalizeImageUrl(project.image) : null;
+              const ytThumb = !customCover ? getYouTubeThumbnail(project.youtubeId) : null;
+              const coverImage = customCover || ytThumb;
               return (
               <article
                 key={project.id}
@@ -85,7 +87,7 @@ export default function HomePage() {
                 {coverImage && (
                   <Link
                     to={`/proyek/${project.slug}`}
-                    className="md:col-span-5 block aspect-video rounded-xl overflow-hidden border border-stone-200 dark:border-stone-800 bg-stone-100 dark:bg-stone-900 group"
+                    className="relative md:col-span-5 block aspect-video rounded-xl overflow-hidden border border-stone-200 dark:border-stone-800 bg-stone-100 dark:bg-stone-900 group"
                   >
                     <img
                       src={coverImage}
@@ -96,6 +98,11 @@ export default function HomePage() {
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300"
                     />
+                    {ytThumb && (
+                      <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-black/75 text-white text-xs font-medium">
+                        Video YouTube
+                      </span>
+                    )}
                   </Link>
                 )}
 
@@ -117,8 +124,22 @@ export default function HomePage() {
                       to={`/proyek/${project.slug}`}
                       className="inline-flex items-center min-h-11 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
                     >
-                      Baca Studi Kasus
+                      {project.caseStudy
+                        ? 'Baca Studi Kasus'
+                        : project.youtubeId
+                        ? 'Putar Video'
+                        : 'Lihat Galeri'}
                     </Link>
+                    {project.youtubeUrl && (
+                      <a
+                        href={project.youtubeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center min-h-11 text-sm font-medium text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white"
+                      >
+                        Tonton di YouTube
+                      </a>
+                    )}
                     {project.link && (
                       <a
                         href={project.link}

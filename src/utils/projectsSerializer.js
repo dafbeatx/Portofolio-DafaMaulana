@@ -47,10 +47,18 @@ export function extractYouTubeId(input) {
     if (url.pathname.includes('/shorts/')) {
       return url.pathname.split('/shorts/')[1]?.split(/[/?]/)[0] || null;
     }
+    if (url.pathname.includes('/live/')) {
+      return url.pathname.split('/live/')[1]?.split(/[/?]/)[0] || null;
+    }
     return url.searchParams.get('v') || null;
   } catch {
     return raw;
   }
+}
+
+export function getYouTubeThumbnail(youtubeId) {
+  const cleanId = extractYouTubeId(youtubeId);
+  return cleanId ? `https://i.ytimg.com/vi/${cleanId}/hqdefault.jpg` : null;
 }
 
 export function slugify(text) {
