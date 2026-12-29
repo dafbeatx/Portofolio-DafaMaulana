@@ -228,7 +228,7 @@ export const projects = [
   {
     "id": 1,
     "slug": "video-hari-santri",
-    "title": "Video Hari Santri",
+    "title": "Hari Santri Nasional | SMP Terpadu Al-Ittihadiyah - 22 Oktober 2024",
     "category": "video",
     "categoryLabel": "Video",
     "desc": "Dokumentasi visual peringatan Hari Santri Nasional yang menangkap kekhidmatan upacara, kemeriahan perayaan, serta semangat para santri dalam menjaga tradisi.",
@@ -236,7 +236,7 @@ export const projects = [
       "Capcut",
       "Nikon D3100"
     ],
-    "youtubeId": "rR6xw9Fztng?si=BP7vmApm2hEVIixJ",
+    "youtubeId": "rR6xw9Fztng",
     "youtubeUrl": "https://www.youtube.com/watch?v=rR6xw9Fztng",
     "image": null,
     "link": null,
@@ -248,6 +248,8 @@ export const projects = [
       "problem": "Acara berlangsung di beberapa titik dengan momen spontan yang cepat berlalu, sehingga perlu alur visual yang runtut agar penonton tetap merasakan suasana acara.",
       "problemSource": "Kebutuhan dokumentasi sekolah untuk mengarsipkan momen tahunan secara rapi dan mudah dibagikan.",
       "framework": "Alur Produksi Dokumenter (Persiapan Shot List -> Pengambilan Gambar Lapangan -> Penyuntingan Ritme & Warna -> Publikasi)",
+      "userNeeds": [],
+      "requirements": [],
       "solution": "Mengambil variasi shot lebar suasana lapangan dan close-up ekspresi peserta menggunakan Nikon D3100, lalu menyusun ritme transisi dan warna di CapCut.",
       "deliverables": [
         "Pengambilan gambar acara lapangan (Nikon D3100)",
@@ -256,7 +258,8 @@ export const projects = [
       ],
       "challenge": "Menjaga konsistensi pencahayaan dan audio lapangan di area terbuka tanpa mengganggu jalannya upacara.",
       "impact": "Menjadi arsip dokumentasi visual kegiatan Hari Santri yang dapat dibagikan ulang ke siswa, guru, dan masyarakat."
-    }
+    },
+    "gallery": []
   },
   {
     "id": 2,
