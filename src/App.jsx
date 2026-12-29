@@ -1,0 +1,68 @@
+import { Suspense, lazy, useEffect, useState } from 'react';
+import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import FloatingWhatsApp from './components/FloatingWhatsApp';
+import CyberPatternBg from './components/CyberPatternBg';
+import HomePage from './pages/HomePage';
+import ProjectsPage from './pages/ProjectsPage';
+import ProjectDetailPage from './pages/ProjectDetailPage';
+import ContactPage from './pages/ContactPage';
+
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
+function getInitialDark() {
+  const saved = localStorage.getItem('color-theme');
+  if (saved === 'dark') return true;
+  if (saved === 'light') return false;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
+export default function App() {
+  const [isDark, setIsDark] = useState(getInitialDark);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark);
+    localStorage.setItem('color-theme', isDark ? 'dark' : 'light');
+  }, [isDark]);
+
+  const toggleTheme = () => setIsDark((prev) => !prev);
+
+  return (
+    <HashRouter>
+      <ScrollToTop />
+      <div className="relative isolate min-h-screen flex flex-col">
+        <CyberPatternBg />
+        <Navbar isDark={isDark} onToggleTheme={toggleTheme} />
+        <main className="grow">
+          <Suspense
+            fallback={
+              <div className="pt-28 pb-16 text-center text-stone-500 dark:text-stone-400">
+                Memuat halaman...
+              </div>
+            }
+          >
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/tentang" element={<AboutPage isDark={isDark} />} />
+              <Route path="/proyek" element={<ProjectsPage />} />
+              <Route path="/proyek/:slug" element={<ProjectDetailPage />} />
+              <Route path="/kontak" element={<ContactPage />} />
+              <Route path="*" element={<HomePage />} />
+            </Routes>
+          </Suspense>
+        </main>
+        <Footer />
+        <FloatingWhatsApp />
+      </div>
+    </HashRouter>
+  );
+}
