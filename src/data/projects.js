@@ -109,7 +109,7 @@ export const projects = [
   {
     "id": 4,
     "slug": "smart-absensi-guru",
-    "title": "Smart Absensi Guru (SAGA Terpadu)",
+    "title": "SAGA Terpadu",
     "category": "web",
     "categoryLabel": "Web & Mobile App",
     "desc": "Platform presensi digital dan manajemen akademik guru dengan validasi ganda GPS Geofencing dan QR Code poster, persetujuan izin multi-role, serta sinkronisasi real-time lintas perangkat.",
@@ -164,7 +164,8 @@ export const projects = [
       ],
       "challenge": "Variasi akurasi GPS antar perangkat HP di area gerbang sekolah dan menjaga notifikasi serta foto profil tetap konsisten antara desktop dan ponsel. Diatasi dengan buffer Door Poster QR yang tetap merekam koordinat asli dan sinkronisasi state terpusat di Supabase.",
       "impact": "Menyatukan proses presensi harian, pengajuan dan verifikasi izin, serta rekap laporan sekolah ke dalam satu platform resmi untuk SMP Terpadu Al-Ittihadiyah dan SMA Terpadu As Salaam."
-    }
+    },
+    "gallery": []
   },
   {
     "id": 3,
