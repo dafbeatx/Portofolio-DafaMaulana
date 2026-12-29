@@ -68,8 +68,11 @@ export function ProjectsProvider({ children }) {
     setHasLocalOverride(false);
   };
 
-  const markSyncedWithRepo = () => {
+  const markSyncedWithRepo = (syncedList) => {
     localStorage.removeItem(STORAGE_KEY);
+    if (Array.isArray(syncedList)) {
+      setProjects(syncedList);
+    }
     setHasLocalOverride(false);
   };
 

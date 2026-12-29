@@ -164,7 +164,7 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
       }
 
       savePendingLogos({});
-      markEducationSynced();
+      markEducationSynced(repoReadyList);
     } finally {
       setIsSaving(false);
     }
@@ -405,10 +405,10 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
           </label>
           <textarea
             id="edu-desc"
-            rows="2"
+            rows="3"
             value={form.description}
             onChange={(e) => setForm((prev) => ({ ...prev, description: e.target.value }))}
-            placeholder="Fokus studi, organisasi, atau pencapaian singkat..."
+            placeholder={"Tulis 1 poin per baris atau paragraf singkat, misalnya:\nWakil Ketua Ekstrakurikuler Jurnalistik\nAnggota Palang Merah Remaja (PMR)"}
             className="w-full px-3.5 py-2.5 rounded-lg bg-stone-50 dark:bg-stone-950 border border-stone-300 dark:border-stone-700 text-stone-900 dark:text-stone-100 text-sm"
           />
         </div>

@@ -59,8 +59,11 @@ export function EducationProvider({ children }) {
     setHasLocalEduOverride(false);
   };
 
-  const markEducationSynced = () => {
+  const markEducationSynced = (syncedList) => {
     localStorage.removeItem(STORAGE_KEY);
+    if (Array.isArray(syncedList)) {
+      setEducationList(syncedList);
+    }
     setHasLocalEduOverride(false);
   };
 

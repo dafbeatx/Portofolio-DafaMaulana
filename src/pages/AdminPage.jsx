@@ -421,7 +421,7 @@ export default function AdminPage() {
       }
 
       savePendingImages({});
-      markSyncedWithRepo();
+      markSyncedWithRepo(repoReadyProjects);
       return data;
     } finally {
       setIsSaving(false);

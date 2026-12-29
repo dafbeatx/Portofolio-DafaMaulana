@@ -98,7 +98,7 @@ export default function AboutPage({ isDark }) {
           <div className="mb-8">
             <h2 className="text-2xl font-bold text-stone-900 dark:text-white">Pendidikan</h2>
             <p className="text-sm text-stone-600 dark:text-stone-400 mt-1">
-              Riwayat pendidikan formal yang dikelola melalui halaman admin.
+              Riwayat pendidikan formal dan kegiatan organisasi sekolah.
             </p>
           </div>
 
@@ -111,10 +111,15 @@ export default function AboutPage({ isDark }) {
               {educationList.map((edu) => {
                 const logoSrc = edu.logo ? normalizeImageUrl(edu.logo) : null;
                 const initial = (edu.institution || 'P').trim().charAt(0).toUpperCase();
+                const noteLines = String(edu.description || '')
+                  .split('\n')
+                  .map((line) => line.replace(/^\s*(?:\d+[.)]|[-•*])\s*/, '').trim())
+                  .filter(Boolean);
+
                 return (
                   <article
                     key={edu.id}
-                    className="py-5 flex items-start gap-4"
+                    className="py-6 flex items-start gap-4 sm:gap-5"
                   >
                     <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 p-1.5 shrink-0 flex items-center justify-center overflow-hidden">
                       {logoSrc ? (
@@ -134,7 +139,7 @@ export default function AboutPage({ isDark }) {
                       )}
                     </div>
 
-                    <div className="min-w-0 flex-1 space-y-1">
+                    <div className="min-w-0 flex-1 space-y-1.5">
                       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
                         <h3 className="text-base sm:text-lg font-bold text-stone-900 dark:text-white">
                           {edu.institution}
@@ -148,10 +153,19 @@ export default function AboutPage({ isDark }) {
                       <p className="text-sm font-medium text-stone-700 dark:text-stone-300">
                         {edu.degree}
                       </p>
-                      {edu.description && (
-                        <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed pt-0.5">
-                          {edu.description}
+                      {noteLines.length === 1 && (
+                        <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed pt-1">
+                          {noteLines[0]}
                         </p>
+                      )}
+                      {noteLines.length > 1 && (
+                        <ul className="pt-1.5 space-y-1 text-sm text-stone-600 dark:text-stone-400 list-disc pl-5">
+                          {noteLines.map((line, i) => (
+                            <li key={i} className="leading-relaxed">
+                              {line}
+                            </li>
+                          ))}
+                        </ul>
                       )}
                     </div>
                   </article>
