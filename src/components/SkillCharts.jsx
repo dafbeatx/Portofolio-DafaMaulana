@@ -102,10 +102,9 @@ export function SkillsRadarChart({ isDark }) {
               color: colors.text,
             },
             ticks: {
+              display: false,
               stepSize: 1,
               precision: 0,
-              color: colors.text,
-              backdropColor: colors.backdrop,
             },
           },
         },
