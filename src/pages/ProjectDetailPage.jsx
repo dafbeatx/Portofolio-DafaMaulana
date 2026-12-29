@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { useProjects } from '../context/ProjectsContext';
 import { normalizeImageUrl } from '../utils/projectsSerializer';
+import { ScrollReveal } from '../components/LiveEditMotion';
 
 export default function ProjectDetailPage() {
   const { projects } = useProjects();
@@ -95,7 +96,8 @@ export default function ProjectDetailPage() {
           )}
 
           {galleryPhotos.length > 0 && (
-            <section className="space-y-4">
+            <ScrollReveal>
+              <section className="space-y-4">
               <h2 className="text-lg font-bold text-stone-900 dark:text-white">
                 Galeri Foto ({galleryPhotos.length})
               </h2>
@@ -118,12 +120,14 @@ export default function ProjectDetailPage() {
                   </a>
                 ))}
               </div>
-            </section>
+              </section>
+            </ScrollReveal>
           )}
 
           {cs && (
             <div className="divide-y divide-stone-200 dark:divide-stone-800">
-              <section className="py-6 space-y-2">
+              <ScrollReveal>
+                <section className="py-6 space-y-2">
                 <h2 className="text-lg font-bold text-stone-900 dark:text-white">
                   1. Context &amp; Goals
                 </h2>
@@ -135,9 +139,11 @@ export default function ProjectDetailPage() {
                     <strong>Tujuan:</strong> {cs.goals}
                   </p>
                 )}
-              </section>
+                </section>
+              </ScrollReveal>
 
-              <section className="py-6 space-y-2">
+              <ScrollReveal>
+                <section className="py-6 space-y-2">
                 <h2 className="text-lg font-bold text-stone-900 dark:text-white">
                   2. Problem Statement
                 </h2>
@@ -149,9 +155,11 @@ export default function ProjectDetailPage() {
                     <strong>Sumber temuan:</strong> {cs.problemSource}
                   </p>
                 )}
-              </section>
+                </section>
+              </ScrollReveal>
 
-              <section className="py-6 space-y-4">
+              <ScrollReveal>
+                <section className="py-6 space-y-4">
                 <h2 className="text-lg font-bold text-stone-900 dark:text-white">
                   3. Solusi &amp; Proses Pengerjaan
                 </h2>
@@ -189,10 +197,12 @@ export default function ProjectDetailPage() {
                     </ul>
                   </div>
                 )}
-              </section>
+                </section>
+              </ScrollReveal>
 
               {Array.isArray(cs.deliverables) && cs.deliverables.length > 0 && (
-                <section className="py-6 space-y-6">
+                <ScrollReveal>
+                  <section className="py-6 space-y-6">
                   <h2 className="text-lg font-bold text-stone-900 dark:text-white">
                     4. Deliverables
                   </h2>
@@ -225,10 +235,12 @@ export default function ProjectDetailPage() {
                       </figure>
                     );
                   })}
-                </section>
+                  </section>
+                </ScrollReveal>
               )}
 
-              <section className="py-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <ScrollReveal>
+                <section className="py-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <h2 className="text-base font-bold text-stone-900 dark:text-white mb-1.5">
                     5. Tantangan &amp; Solusi
@@ -245,7 +257,8 @@ export default function ProjectDetailPage() {
                     {cs.impact}
                   </p>
                 </div>
-              </section>
+                </section>
+              </ScrollReveal>
             </div>
           )}
 

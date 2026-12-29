@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { profileData } from '../data/profile';
 import { useProjects } from '../context/ProjectsContext';
 import { getYouTubeThumbnail, normalizeImageUrl } from '../utils/projectsSerializer';
+import { ScrollReveal, TypedText } from '../components/LiveEditMotion';
 
 export default function HomePage() {
   const { projects } = useProjects();
@@ -31,10 +32,13 @@ export default function HomePage() {
             />
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-stone-900 dark:text-white tracking-tight mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-stone-900 dark:text-white tracking-tight mb-3">
             {profileData.headlinePrefix}{' '}
             <span className="text-indigo-600 dark:text-indigo-400">{profileData.name}</span>
           </h1>
+          <p className="text-base sm:text-lg mb-4 min-h-8 flex items-center justify-center">
+            <TypedText />
+          </p>
           <p className="max-w-xl text-base sm:text-lg text-stone-600 dark:text-stone-300 mb-8 leading-relaxed">
             {profileData.tagline}
           </p>
@@ -75,15 +79,15 @@ export default function HomePage() {
           </div>
 
           <div className="divide-y divide-stone-200 dark:divide-stone-800">
-            {featured.map((project) => {
+            {featured.map((project, idx) => {
               const customCover = project.image ? normalizeImageUrl(project.image) : null;
               const ytThumb = !customCover ? getYouTubeThumbnail(project.youtubeId) : null;
               const coverImage = customCover || ytThumb;
               return (
-              <article
-                key={project.id}
-                className="py-8 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
-              >
+              <ScrollReveal key={project.id} delay={idx * 90}>
+                <article
+                  className="py-8 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
+                >
                 {coverImage && (
                   <Link
                     to={`/proyek/${project.slug}`}
@@ -152,7 +156,8 @@ export default function HomePage() {
                     )}
                   </div>
                 </div>
-              </article>
+                </article>
+              </ScrollReveal>
               );
             })}
           </div>

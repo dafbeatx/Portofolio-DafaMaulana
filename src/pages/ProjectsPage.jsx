@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useProjects } from '../context/ProjectsContext';
 import ProjectCard from '../components/ProjectCard';
+import { ScrollReveal } from '../components/LiveEditMotion';
 
 export default function ProjectsPage() {
   const { projects, categories } = useProjects();
@@ -19,7 +20,7 @@ export default function ProjectsPage() {
         project.tech.some((t) => t.toLowerCase().includes(query))
       );
     });
-  }, [activeFilter, searchTerm]);
+  }, [activeFilter, projects, searchTerm]);
 
   return (
     <div className="pt-20">
@@ -94,8 +95,10 @@ export default function ProjectsPage() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
-              {filteredProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} />
+              {filteredProjects.map((project, idx) => (
+                <ScrollReveal key={project.id} delay={(idx % 2) * 90}>
+                  <ProjectCard project={project} />
+                </ScrollReveal>
               ))}
             </div>
           )}

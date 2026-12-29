@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { profileData } from '../data/profile';
 import { SkillsRadarChart, ToolsBarChart } from '../components/SkillCharts';
+import { ScrollReveal } from '../components/LiveEditMotion';
 
 export default function AboutPage({ isDark }) {
   return (
@@ -17,7 +18,7 @@ export default function AboutPage({ isDark }) {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
+            <ScrollReveal className="space-y-6">
               <div className="space-y-4">
                 {profileData.bio.map((paragraph, idx) => (
                   <p
@@ -41,9 +42,9 @@ export default function AboutPage({ isDark }) {
                   </div>
                 ))}
               </div>
-            </div>
+            </ScrollReveal>
 
-            <div className="p-4 sm:p-6 rounded-2xl bg-stone-50/80 dark:bg-stone-900/75 border border-stone-200 dark:border-stone-800">
+            <ScrollReveal delay={100} className="p-4 sm:p-6 rounded-2xl bg-stone-50/80 dark:bg-stone-900/75 border border-stone-200 dark:border-stone-800">
               <h2 className="text-base font-semibold text-stone-800 dark:text-stone-200 mb-4 text-center">
                 Peta Kompetensi (Radar Skill)
               </h2>
@@ -51,13 +52,13 @@ export default function AboutPage({ isDark }) {
               <p className="text-center text-xs text-stone-500 dark:text-stone-400 mt-3">
                 Penilaian mandiri terhadap efisiensi penggunaan alat (termasuk Photography).
               </p>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
 
       <section className="py-14 bg-stone-50 dark:bg-transparent transition-colors duration-500">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ScrollReveal className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8 text-center">
             <h2 className="text-2xl font-bold text-stone-900 dark:text-white">
               Analisis Penggunaan Tools
@@ -76,7 +77,7 @@ export default function AboutPage({ isDark }) {
               Lihat Penerapannya di Galeri Proyek
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
     </div>
   );

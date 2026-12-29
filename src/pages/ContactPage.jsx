@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { profileData } from '../data/profile';
+import { ScrollReveal } from '../components/LiveEditMotion';
 
 export default function ContactPage() {
   const [name, setName] = useState('');
@@ -77,7 +78,7 @@ export default function ContactPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-5 space-y-6">
+            <ScrollReveal className="lg:col-span-5 space-y-6">
               <div className="divide-y divide-stone-200 dark:divide-stone-800 border-y border-stone-200 dark:border-stone-800">
                 <a
                   href={`mailto:${profileData.contacts.email}`}
@@ -124,9 +125,9 @@ export default function ContactPage() {
                   </div>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
-            <div className="lg:col-span-7">
+            <ScrollReveal delay={100} className="lg:col-span-7">
               <form
                 onSubmit={handleEmailSubmit}
                 noValidate
@@ -235,7 +236,7 @@ export default function ContactPage() {
                   </div>
                 )}
               </form>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>

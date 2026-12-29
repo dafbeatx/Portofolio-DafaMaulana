@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import CyberPatternBg from './components/CyberPatternBg';
+import { EditCursorOverlay, PageTransitionWrapper } from './components/LiveEditMotion';
 import HomePage from './pages/HomePage';
 import ProjectsPage from './pages/ProjectsPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
@@ -44,6 +45,7 @@ export default function App() {
         <ScrollToTop />
         <div className="relative isolate min-h-screen flex flex-col">
           <CyberPatternBg />
+          <EditCursorOverlay />
           <Navbar isDark={isDark} onToggleTheme={toggleTheme} />
           <main className="grow">
             <Suspense
@@ -53,15 +55,17 @@ export default function App() {
                 </div>
               }
             >
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/tentang" element={<AboutPage isDark={isDark} />} />
-                <Route path="/proyek" element={<ProjectsPage />} />
-                <Route path="/proyek/:slug" element={<ProjectDetailPage />} />
-                <Route path="/kontak" element={<ContactPage />} />
-                <Route path="/admin" element={<AdminPage />} />
-                <Route path="*" element={<HomePage />} />
-              </Routes>
+              <PageTransitionWrapper>
+                <Routes>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/tentang" element={<AboutPage isDark={isDark} />} />
+                  <Route path="/proyek" element={<ProjectsPage />} />
+                  <Route path="/proyek/:slug" element={<ProjectDetailPage />} />
+                  <Route path="/kontak" element={<ContactPage />} />
+                  <Route path="/admin" element={<AdminPage />} />
+                  <Route path="*" element={<HomePage />} />
+                </Routes>
+              </PageTransitionWrapper>
             </Suspense>
           </main>
           <Footer />
