@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import Chart from 'chart.js/auto';
 import { skillsData } from '../data/profile';
-import { projects } from '../data/projects';
+import { useProjects } from '../context/ProjectsContext';
 
 function getColors(isDark) {
   return {
@@ -81,6 +81,7 @@ export function SkillsRadarChart({ isDark }) {
 }
 
 export function ToolsBarChart({ isDark }) {
+  const { projects } = useProjects();
   const canvasRef = useRef(null);
   const chartRef = useRef(null);
   const initialIsDarkRef = useRef(isDark);
@@ -93,7 +94,7 @@ export function ToolsBarChart({ isDark }) {
       });
     });
     return counts;
-  }, []);
+  }, [projects]);
 
   useEffect(() => {
     const ctx = canvasRef.current?.getContext('2d');

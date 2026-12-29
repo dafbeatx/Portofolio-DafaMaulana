@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 import { profileData } from '../data/profile';
-import { projects } from '../data/projects';
+import { useProjects } from '../context/ProjectsContext';
 
 export default function HomePage() {
+  const { projects } = useProjects();
   const featured = projects.slice(0, 2);
 
   return (

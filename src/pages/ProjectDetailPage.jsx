@@ -1,7 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
-import { projects } from '../data/projects';
+import { useProjects } from '../context/ProjectsContext';
 
 export default function ProjectDetailPage() {
+  const { projects } = useProjects();
   const { slug } = useParams();
   const project = projects.find((p) => p.slug === slug);
 

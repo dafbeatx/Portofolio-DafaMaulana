@@ -1,8 +1,108 @@
-import { defineConfig } from 'vite';
+import fs from 'node:fs';
+import path from 'node:path';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import sessionHandler from './api/admin-session.js';
+import loginHandler from './api/admin-login.js';
+import saveHandler from './api/admin-save.js';
+
+function attachNodeResHelpers(res) {
+  res.status = (code) => {
+    res.statusCode = code;
+    return res;
+  };
+  res.json = (data) => {
+    if (!res.headersSent) {
+      res.setHeader('Content-Type', 'application/json');
+    }
+    res.end(JSON.stringify(data));
+  };
+  return res;
+}
+
+function localAdminPlugin() {
+  return {
+    name: 'local-admin-save',
+    configureServer(server) {
+      const env = loadEnv('development', server.config.root, '');
+      Object.entries(env).forEach(([k, v]) => {
+        if (!process.env[k]) process.env[k] = v;
+      });
+
+      server.middlewares.use('/api/admin-session', (req, res) =>
+        sessionHandler(req, attachNodeResHelpers(res))
+      );
+      server.middlewares.use('/api/admin-login', (req, res) =>
+        loginHandler(req, attachNodeResHelpers(res))
+      );
+      server.middlewares.use('/api/admin-save', (req, res) =>
+        saveHandler(req, attachNodeResHelpers(res))
+      );
+
+      server.middlewares.use('/__admin/save-projects', (req, res, next) => {
+        if (req.method !== 'POST') return next();
+
+        let body = '';
+        let aborted = false;
+        const maxBytes = 6 * 1024 * 1024;
+
+        req.on('data', (chunk) => {
+          body += chunk;
+          if (body.length > maxBytes) {
+            aborted = true;
+            res.statusCode = 413;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify({ error: 'Ukuran file terlalu besar (maksimal 5 MB).' }));
+            req.destroy();
+          }
+        });
+
+        req.on('end', () => {
+          if (aborted) return;
+          try {
+            const payload = JSON.parse(body);
+            if (typeof payload.code !== 'string' || !payload.code.includes('export const projects')) {
+              res.statusCode = 400;
+              res.setHeader('Content-Type', 'application/json');
+              res.end(JSON.stringify({ error: 'Format kode projects.js tidak valid.' }));
+              return;
+            }
+
+            const rootDir = server.config.root;
+            const targetFile = path.resolve(rootDir, 'src', 'data', 'projects.js');
+            fs.writeFileSync(targetFile, payload.code, 'utf8');
+
+            const savedImages = [];
+            if (Array.isArray(payload.images)) {
+              const pictureDir = path.resolve(rootDir, 'public', 'Picture');
+              fs.mkdirSync(pictureDir, { recursive: true });
+              for (const img of payload.images) {
+                if (!img?.fileName || !img?.base64) continue;
+                const safeName = path.basename(String(img.fileName)).replace(/[^a-zA-Z0-9._-]/g, '-');
+                if (!safeName) continue;
+                const dest = path.resolve(pictureDir, safeName);
+                if (!dest.startsWith(pictureDir + path.sep)) continue;
+                fs.writeFileSync(dest, Buffer.from(img.base64, 'base64'));
+                savedImages.push(`Picture/${safeName}`);
+              }
+            }
+
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify({ ok: true, savedImages }));
+          } catch (err) {
+            res.statusCode = 500;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify({ error: err.message || 'Gagal menyimpan file.' }));
+          }
+        });
+      });
+    },
+  };
+}
 
 export default defineConfig({
   base: './',
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), localAdminPlugin()],
 });

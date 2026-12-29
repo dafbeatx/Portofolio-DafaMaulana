@@ -8,8 +8,10 @@ import HomePage from './pages/HomePage';
 import ProjectsPage from './pages/ProjectsPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 import ContactPage from './pages/ContactPage';
+import { ProjectsProvider } from './context/ProjectsContext';
 
 const AboutPage = lazy(() => import('./pages/AboutPage'));
+const AdminPage = lazy(() => import('./pages/AdminPage'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -37,32 +39,35 @@ export default function App() {
   const toggleTheme = () => setIsDark((prev) => !prev);
 
   return (
-    <HashRouter>
-      <ScrollToTop />
-      <div className="relative isolate min-h-screen flex flex-col">
-        <CyberPatternBg />
-        <Navbar isDark={isDark} onToggleTheme={toggleTheme} />
-        <main className="grow">
-          <Suspense
-            fallback={
-              <div className="pt-28 pb-16 text-center text-stone-500 dark:text-stone-400">
-                Memuat halaman...
-              </div>
-            }
-          >
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/tentang" element={<AboutPage isDark={isDark} />} />
-              <Route path="/proyek" element={<ProjectsPage />} />
-              <Route path="/proyek/:slug" element={<ProjectDetailPage />} />
-              <Route path="/kontak" element={<ContactPage />} />
-              <Route path="*" element={<HomePage />} />
-            </Routes>
-          </Suspense>
-        </main>
-        <Footer />
-        <FloatingWhatsApp />
-      </div>
-    </HashRouter>
+    <ProjectsProvider>
+      <HashRouter>
+        <ScrollToTop />
+        <div className="relative isolate min-h-screen flex flex-col">
+          <CyberPatternBg />
+          <Navbar isDark={isDark} onToggleTheme={toggleTheme} />
+          <main className="grow">
+            <Suspense
+              fallback={
+                <div className="pt-28 pb-16 text-center text-stone-500 dark:text-stone-400">
+                  Memuat halaman...
+                </div>
+              }
+            >
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/tentang" element={<AboutPage isDark={isDark} />} />
+                <Route path="/proyek" element={<ProjectsPage />} />
+                <Route path="/proyek/:slug" element={<ProjectDetailPage />} />
+                <Route path="/kontak" element={<ContactPage />} />
+                <Route path="/admin" element={<AdminPage />} />
+                <Route path="*" element={<HomePage />} />
+              </Routes>
+            </Suspense>
+          </main>
+          <Footer />
+          <FloatingWhatsApp />
+        </div>
+      </HashRouter>
+    </ProjectsProvider>
   );
 }

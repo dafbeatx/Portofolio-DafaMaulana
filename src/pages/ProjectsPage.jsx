@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
-import { projectCategories, projects } from '../data/projects';
+import { useProjects } from '../context/ProjectsContext';
 import ProjectCard from '../components/ProjectCard';
 
 export default function ProjectsPage() {
+  const { projects, categories } = useProjects();
   const [activeFilter, setActiveFilter] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -40,7 +41,7 @@ export default function ProjectsPage() {
                 role="group"
                 aria-label="Filter kategori proyek"
               >
-                {projectCategories.map((cat) => {
+                {categories.map((cat) => {
                   const selected = activeFilter === cat.id;
                   return (
                     <button
