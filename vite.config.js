@@ -130,7 +130,28 @@ function localAdminPlugin() {
   };
 }
 
+function socialMetaPlugin() {
+  const rawOrigin =
+    process.env.SITE_URL ||
+    process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+    process.env.VERCEL_URL ||
+    'portofolio-dafa-maulana.vercel.app';
+  const siteOrigin = rawOrigin.startsWith('http')
+    ? rawOrigin.replace(/\/+$/, '')
+    : `https://${rawOrigin}`;
+  const ogVersion = (process.env.VERCEL_GIT_COMMIT_SHA || 'v202502').slice(0, 8);
+
+  return {
+    name: 'social-meta-origin',
+    transformIndexHtml(html) {
+      return html
+        .replaceAll('__SITE_ORIGIN__', siteOrigin)
+        .replaceAll('__OG_VERSION__', ogVersion);
+    },
+  };
+}
+
 export default defineConfig({
   base: './',
-  plugins: [react(), tailwindcss(), localAdminPlugin()],
+  plugins: [react(), tailwindcss(), socialMetaPlugin(), localAdminPlugin()],
 });
