@@ -1,3 +1,32 @@
+export function normalizeImageUrl(input) {
+  const raw = String(input || '').trim();
+  if (!raw) return '';
+
+  // Convert Google Drive share links into direct embeddable image URLs
+  const driveFileMatch = raw.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (driveFileMatch) {
+    return `https://drive.google.com/thumbnail?id=${driveFileMatch[1]}&sz=w1600`;
+  }
+
+  try {
+    const url = new URL(raw);
+    if (url.hostname === 'drive.google.com' && url.searchParams.get('id')) {
+      return `https://drive.google.com/thumbnail?id=${url.searchParams.get('id')}&sz=w1600`;
+    }
+  } catch {
+    // Keep relative paths like "Picture/thumb-nawasena.jpg" as-is
+  }
+
+  return raw;
+}
+
+export function parseImageLinks(multilineText) {
+  return String(multilineText || '')
+    .split('\n')
+    .map((line) => normalizeImageUrl(line))
+    .filter(Boolean);
+}
+
 export function extractYouTubeId(input) {
   const raw = String(input || '').trim();
   if (!raw) return null;

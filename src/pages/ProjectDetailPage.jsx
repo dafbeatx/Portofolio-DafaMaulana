@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { useProjects } from '../context/ProjectsContext';
+import { normalizeImageUrl } from '../utils/projectsSerializer';
 
 export default function ProjectDetailPage() {
   const { projects } = useProjects();
@@ -26,6 +27,10 @@ export default function ProjectDetailPage() {
   }
 
   const cs = project.caseStudy;
+  const coverImage = project.image ? normalizeImageUrl(project.image) : null;
+  const galleryPhotos = Array.isArray(project.gallery)
+    ? project.gallery.map(normalizeImageUrl).filter(Boolean)
+    : [];
 
   return (
     <div className="pt-24 pb-16 bg-stone-50 dark:bg-transparent min-h-[75vh] transition-colors duration-500">
@@ -76,16 +81,44 @@ export default function ProjectDetailPage() {
             </div>
           )}
 
-          {!project.youtubeId && project.image && (
+          {!project.youtubeId && coverImage && (
             <div className="rounded-xl overflow-hidden border border-stone-200 dark:border-stone-800">
               <img
-                src={project.image}
+                src={coverImage}
                 alt={`Thumbnail ${project.title}`}
                 width="1280"
                 height="720"
+                referrerPolicy="no-referrer"
                 className="w-full h-auto"
               />
             </div>
+          )}
+
+          {galleryPhotos.length > 0 && (
+            <section className="space-y-4">
+              <h2 className="text-lg font-bold text-stone-900 dark:text-white">
+                Galeri Foto ({galleryPhotos.length})
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {galleryPhotos.map((photoUrl, idx) => (
+                  <a
+                    key={`${photoUrl}-${idx}`}
+                    href={photoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block rounded-xl overflow-hidden border border-stone-200 dark:border-stone-800 bg-stone-100 dark:bg-stone-950 group"
+                  >
+                    <img
+                      src={photoUrl}
+                      alt={`${project.title} - foto ${idx + 1}`}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="w-full aspect-4/3 object-cover group-hover:scale-102 transition-transform duration-300"
+                    />
+                  </a>
+                ))}
+              </div>
+            </section>
           )}
 
           {cs && (

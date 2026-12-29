@@ -4,6 +4,8 @@ import { useProjects } from '../context/ProjectsContext';
 import AdminLogin from '../components/AdminLogin';
 import {
   extractYouTubeId,
+  normalizeImageUrl,
+  parseImageLinks,
   serializeProjectsModule,
   slugify,
 } from '../utils/projectsSerializer';
@@ -72,6 +74,7 @@ const emptyForm = {
   desc: '',
   techInput: '',
   image: '',
+  galleryInput: '',
   youtubeInput: '',
   link: '',
   repoUrl: '',
@@ -335,6 +338,13 @@ export default function AdminPage() {
       : null;
     const preservedDeliverables = existingProject?.caseStudy?.deliverables || [];
 
+    const normalizedImage = form.image.trim()
+      ? form.image.trim().startsWith('data:')
+        ? form.image.trim()
+        : normalizeImageUrl(form.image)
+      : null;
+    const gallery = parseImageLinks(form.galleryInput);
+
     return {
       id: nextId,
       slug: cleanSlug,
@@ -345,7 +355,8 @@ export default function AdminPage() {
       tech: tech.length ? tech : ['Project'],
       youtubeId,
       youtubeUrl: youtubeId ? `https://www.youtube.com/watch?v=${youtubeId}` : null,
-      image: form.image.trim() || null,
+      image: normalizedImage,
+      gallery,
       link: form.link.trim() || null,
       repoUrl: form.repoUrl.trim() || null,
       caseStudy:
@@ -459,6 +470,7 @@ export default function AdminPage() {
       desc: project.desc || '',
       techInput: (project.tech || []).join(', '),
       image: project.image || '',
+      galleryInput: Array.isArray(project.gallery) ? project.gallery.join('\n') : '',
       youtubeInput: project.youtubeUrl || project.youtubeId || '',
       link: project.link || '',
       repoUrl: project.repoUrl || '',
@@ -672,38 +684,79 @@ export default function AdminPage() {
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label htmlFor="proj-image-file" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
-                Upload Gambar Thumbnail (otomatis kompresi WebP)
-              </label>
-              <input
-                id="proj-image-file"
-                type="file"
-                accept="image/*"
-                onChange={handleFileUpload}
-                className="w-full text-sm text-stone-600 dark:text-stone-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700"
-              />
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="proj-image-url" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
+                  Link Foto Utama / Thumbnail (URL gambar atau Google Drive)
+                </label>
+                <input
+                  id="proj-image-url"
+                  type="text"
+                  value={form.image}
+                  onChange={(e) => setForm((prev) => ({ ...prev, image: e.target.value }))}
+                  placeholder="https://... atau https://drive.google.com/file/d/..."
+                  className={inputClass}
+                />
+              </div>
+
+              <div>
+                <label htmlFor="proj-image-file" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
+                  Atau Upload File Gambar (opsional, kompresi WebP)
+                </label>
+                <input
+                  id="proj-image-file"
+                  type="file"
+                  accept="image/*"
+                  onChange={handleFileUpload}
+                  className="w-full text-sm text-stone-600 dark:text-stone-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700"
+                />
+              </div>
             </div>
 
             <div>
-              <label htmlFor="proj-image-url" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
-                Atau Path / URL Thumbnail
+              <label htmlFor="proj-gallery" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
+                Link Galeri Foto Tambahan (opsional, 1 link per baris untuk Photography)
               </label>
-              <input
-                id="proj-image-url"
-                type="text"
-                value={form.image}
-                onChange={(e) => setForm((prev) => ({ ...prev, image: e.target.value }))}
-                placeholder="Picture/nama-thumbnail.webp"
-                className={inputClass}
+              <textarea
+                id="proj-gallery"
+                rows="3"
+                value={form.galleryInput}
+                onChange={(e) => setForm((prev) => ({ ...prev, galleryInput: e.target.value }))}
+                placeholder={"https://i.ibb.co/.../foto-1.jpg\nhttps://drive.google.com/file/d/.../view"}
+                className="w-full px-3.5 py-2.5 rounded-lg bg-stone-50 dark:bg-stone-950 border border-stone-300 dark:border-stone-700 text-stone-900 dark:text-stone-100 text-sm"
               />
+              <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
+                Jika memakai link Google Drive, pastikan akses file diatur ke &ldquo;Siapa saja yang memiliki link dapat melihat&rdquo;.
+              </p>
             </div>
           </div>
 
-          {form.image && (
-            <div className="max-w-xs aspect-video rounded-lg overflow-hidden border border-stone-200 dark:border-stone-700">
-              <img src={form.image} alt="Preview thumbnail" className="w-full h-full object-cover" />
+          {(form.image || form.galleryInput.trim()) && (
+            <div className="flex flex-wrap gap-3">
+              {form.image && (
+                <div className="w-48 aspect-video rounded-lg overflow-hidden border border-stone-200 dark:border-stone-700">
+                  <img
+                    src={normalizeImageUrl(form.image)}
+                    alt="Preview foto utama"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              )}
+              {parseImageLinks(form.galleryInput).map((url, idx) => (
+                <div
+                  key={`${url}-${idx}`}
+                  className="w-36 aspect-video rounded-lg overflow-hidden border border-stone-200 dark:border-stone-700"
+                >
+                  <img
+                    src={url}
+                    alt={`Preview galeri ${idx + 1}`}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              ))}
             </div>
           )}
 

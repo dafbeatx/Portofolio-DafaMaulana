@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { normalizeImageUrl } from '../utils/projectsSerializer';
 
 export default function ProjectCard({ project }) {
   const actionUrl = project.link || project.youtubeUrl || project.repoUrl;
@@ -7,6 +8,10 @@ export default function ProjectCard({ project }) {
     : project.youtubeUrl
     ? 'Tonton di YouTube'
     : 'Lihat GitHub';
+
+  const hasDetailPage = Boolean(project.caseStudy || project.gallery?.length);
+  const coverImage = project.image ? normalizeImageUrl(project.image) : null;
+  const totalPhotos = (coverImage ? 1 : 0) + (project.gallery?.length || 0);
 
   return (
     <article className="flex flex-col h-full group">
@@ -23,20 +28,26 @@ export default function ProjectCard({ project }) {
         </div>
       )}
 
-      {!project.youtubeId && project.image && (
-        project.caseStudy ? (
+      {!project.youtubeId && coverImage && (
+        hasDetailPage ? (
           <Link
             to={`/proyek/${project.slug}`}
-            className="block aspect-video w-full bg-stone-100 dark:bg-stone-900 rounded-xl overflow-hidden mb-4 border border-stone-200 dark:border-stone-800"
+            className="relative block aspect-video w-full bg-stone-100 dark:bg-stone-900 rounded-xl overflow-hidden mb-4 border border-stone-200 dark:border-stone-800"
           >
             <img
-              src={project.image}
+              src={coverImage}
               alt={`Thumbnail ${project.title}`}
               width="1280"
               height="720"
               loading="lazy"
+              referrerPolicy="no-referrer"
               className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300"
             />
+            {totalPhotos > 1 && (
+              <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-black/75 text-white text-xs font-medium">
+                {totalPhotos} Foto
+              </span>
+            )}
           </Link>
         ) : project.link ? (
           <a
@@ -46,29 +57,31 @@ export default function ProjectCard({ project }) {
             className="block aspect-video w-full bg-stone-100 dark:bg-stone-900 rounded-xl overflow-hidden mb-4 border border-stone-200 dark:border-stone-800"
           >
             <img
-              src={project.image}
+              src={coverImage}
               alt={`Thumbnail ${project.title}`}
               width="1280"
               height="720"
               loading="lazy"
+              referrerPolicy="no-referrer"
               className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300"
             />
           </a>
         ) : (
           <div className="block aspect-video w-full bg-stone-100 dark:bg-stone-900 rounded-xl overflow-hidden mb-4 border border-stone-200 dark:border-stone-800">
             <img
-              src={project.image}
+              src={coverImage}
               alt={`Thumbnail ${project.title}`}
               width="1280"
               height="720"
               loading="lazy"
+              referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
           </div>
         )
       )}
 
-      {!project.youtubeId && !project.image && project.link && (
+      {!project.youtubeId && !coverImage && project.link && (
         <a
           href={project.link}
           target="_blank"
@@ -100,12 +113,12 @@ export default function ProjectCard({ project }) {
         </p>
 
         <div className="mt-auto pt-2 flex flex-wrap items-center gap-4">
-          {project.caseStudy && (
+          {hasDetailPage && (
             <Link
               to={`/proyek/${project.slug}`}
               className="inline-flex items-center min-h-11 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
             >
-              Studi Kasus
+              {project.caseStudy ? 'Studi Kasus' : 'Lihat Galeri'}
             </Link>
           )}
           {actionUrl && (

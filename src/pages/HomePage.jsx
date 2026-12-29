@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { profileData } from '../data/profile';
 import { useProjects } from '../context/ProjectsContext';
+import { normalizeImageUrl } from '../utils/projectsSerializer';
 
 export default function HomePage() {
   const { projects } = useProjects();
@@ -74,28 +75,31 @@ export default function HomePage() {
           </div>
 
           <div className="divide-y divide-stone-200 dark:divide-stone-800">
-            {featured.map((project) => (
+            {featured.map((project) => {
+              const coverImage = project.image ? normalizeImageUrl(project.image) : null;
+              return (
               <article
                 key={project.id}
                 className="py-8 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
               >
-                {project.image && (
+                {coverImage && (
                   <Link
                     to={`/proyek/${project.slug}`}
                     className="md:col-span-5 block aspect-video rounded-xl overflow-hidden border border-stone-200 dark:border-stone-800 bg-stone-100 dark:bg-stone-900 group"
                   >
                     <img
-                      src={project.image}
+                      src={coverImage}
                       alt={`Thumbnail ${project.title}`}
                       width="1280"
                       height="720"
                       loading="lazy"
+                      referrerPolicy="no-referrer"
                       className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300"
                     />
                   </Link>
                 )}
 
-                <div className={project.image ? 'md:col-span-7 space-y-2.5' : 'md:col-span-12 space-y-2.5'}>
+                <div className={coverImage ? 'md:col-span-7 space-y-2.5' : 'md:col-span-12 space-y-2.5'}>
                   <span className="text-xs font-medium uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                     {project.categoryLabel}
                   </span>
@@ -128,7 +132,8 @@ export default function HomePage() {
                   </div>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
 
           <div className="mt-12 pt-6 border-t border-stone-200 dark:border-stone-800 flex flex-wrap items-center justify-between gap-4 text-sm">
