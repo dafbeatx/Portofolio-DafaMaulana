@@ -25,6 +25,38 @@ export const projectCategories = [
 
 export const projects = [
   {
+    "id": 7,
+    "slug": "galeri-fotografi-dokumentasi-event",
+    "title": "Galeri Fotografi: Dokumentasi, Event & Arsitektur",
+    "category": "foto",
+    "categoryLabel": "Foto",
+    "desc": "Kumpulan hasil fotografi dokumenter kegiatan sekolah, acara masyarakat, potret acara formal, hingga arsitektur kawasan Bogor dengan pendekatan candid dan natural.",
+    "tech": [
+      "Nikon D3100",
+      "Sony A6400",
+      "Canon EOS 650D"
+    ],
+    "youtubeId": null,
+    "youtubeUrl": null,
+    "image": "Picture/foto/foto-01-silaturahmi.webp",
+    "gallery": [
+      "Picture/foto/foto-02-candid-sekolah.webp",
+      "Picture/foto/foto-03-rri-arsitektur.webp",
+      "Picture/foto/foto-04-ccm-arsitektur.webp",
+      "Picture/foto/foto-05-potret-pengantin.webp",
+      "Picture/foto/foto-06-kirab-tokoh.webp",
+      "Picture/foto/foto-07-doa-bersama.webp",
+      "Picture/foto/foto-08-upacara-sekolah.webp",
+      "Picture/foto/foto-09-prosesi-warga.webp",
+      "Picture/foto/foto-10-dokumentasi-aksi.webp",
+      "Picture/foto/foto-11-kebersamaan-guru.webp",
+      "Picture/foto/foto-12-merdeka-belajar.webp"
+    ],
+    "link": null,
+    "repoUrl": null,
+    "caseStudy": null
+  },
+  {
     "id": 6,
     "slug": "kenangan-indah-bersama-kalian-class-ix-smp-terpadu-al-ittihadiyah-bogor",
     "title": "KENANGAN INDAH BERSAMA KALIAN | Class IX SMP Terpadu Al-Ittihadiyah Bogor",

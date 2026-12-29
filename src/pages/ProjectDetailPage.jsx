@@ -101,21 +101,21 @@ export default function ProjectDetailPage() {
               <h2 className="text-lg font-bold text-stone-900 dark:text-white">
                 Galeri Foto ({galleryPhotos.length})
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="columns-1 sm:columns-2 gap-4 space-y-4">
                 {galleryPhotos.map((photoUrl, idx) => (
                   <a
                     key={`${photoUrl}-${idx}`}
                     href={photoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block rounded-xl overflow-hidden border border-stone-200 dark:border-stone-800 bg-stone-100 dark:bg-stone-950 group"
+                    className="block break-inside-avoid rounded-xl overflow-hidden border border-stone-200 dark:border-stone-800 bg-stone-100 dark:bg-stone-950 group"
                   >
                     <img
                       src={photoUrl}
                       alt={`${project.title} - foto ${idx + 1}`}
                       loading="lazy"
                       referrerPolicy="no-referrer"
-                      className="w-full aspect-4/3 object-cover group-hover:scale-102 transition-transform duration-300"
+                      className="w-full h-auto object-cover group-hover:scale-102 transition-transform duration-300"
                     />
                   </a>
                 ))}
