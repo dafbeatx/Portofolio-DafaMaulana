@@ -17,6 +17,11 @@ const TARGET_CONFIG = {
     requiredMarker: 'export const organizationList',
     defaultMessage: 'admin: perbarui riwayat organisasi',
   },
+  work: {
+    repoPath: 'src/data/workHistory.js',
+    requiredMarker: 'export const workHistoryList',
+    defaultMessage: 'admin: perbarui riwayat pekerjaan',
+  },
 };
 
 async function githubUpsertFile({ owner, repo, branch, token, repoPath, base64Content, message }) {

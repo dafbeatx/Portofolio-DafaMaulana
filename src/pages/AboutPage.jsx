@@ -4,6 +4,7 @@ import { profileData } from '../data/profile';
 import { useProjects } from '../context/ProjectsContext';
 import { useEducation } from '../context/EducationContext';
 import { useOrganizations } from '../context/OrganizationsContext';
+import { useWorkHistory } from '../context/WorkHistoryContext';
 import { SkillsRadarChart, ToolsBarChart } from '../components/SkillCharts';
 import { ScrollReveal } from '../components/LiveEditMotion';
 import { normalizeImageUrl } from '../utils/projectsSerializer';
@@ -94,6 +95,7 @@ export default function AboutPage({ isDark }) {
   const { projects } = useProjects();
   const { educationList } = useEducation();
   const { organizationList } = useOrganizations();
+  const { workHistoryList } = useWorkHistory();
 
   const stats = useMemo(() => {
     const uniqueTools = new Set();
@@ -177,12 +179,21 @@ export default function AboutPage({ isDark }) {
       </section>
 
       <TimelineSection
+        title="Riwayat Pekerjaan"
+        subtitle="Pengalaman kerja dan peran profesional yang pernah maupun sedang dijalani."
+        items={workHistoryList}
+        emptyText="Riwayat pekerjaan belum ditambahkan."
+        fallbackChar="K"
+        sectionClassName="py-14 bg-white/75 dark:bg-stone-950/50 border-b border-stone-200 dark:border-stone-800/80 transition-colors duration-500"
+      />
+
+      <TimelineSection
         title="Pendidikan"
         subtitle="Riwayat pendidikan formal dan kegiatan organisasi sekolah."
         items={educationList}
         emptyText="Riwayat pendidikan belum ditambahkan."
         fallbackChar="P"
-        sectionClassName="py-14 bg-white/75 dark:bg-stone-950/50 border-b border-stone-200 dark:border-stone-800/80 transition-colors duration-500"
+        sectionClassName="py-14 bg-white/90 dark:bg-stone-950/70 border-b border-stone-200 dark:border-stone-800/80 transition-colors duration-500"
       />
 
       <TimelineSection
@@ -191,7 +202,7 @@ export default function AboutPage({ isDark }) {
         items={organizationList}
         emptyText="Pengalaman organisasi belum ditambahkan."
         fallbackChar="O"
-        sectionClassName="py-14 bg-white/90 dark:bg-stone-950/70 border-b border-stone-200 dark:border-stone-800/80 transition-colors duration-500"
+        sectionClassName="py-14 bg-white/75 dark:bg-stone-950/50 border-b border-stone-200 dark:border-stone-800/80 transition-colors duration-500"
       />
 
       <section className="py-14 bg-stone-50 dark:bg-transparent transition-colors duration-500">

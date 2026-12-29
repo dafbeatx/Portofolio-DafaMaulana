@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom';
 import { useProjects } from '../context/ProjectsContext';
 import { useEducation } from '../context/EducationContext';
 import { useOrganizations } from '../context/OrganizationsContext';
+import { useWorkHistory } from '../context/WorkHistoryContext';
 import AdminLogin from '../components/AdminLogin';
 import AdminTimelineSection from '../components/AdminTimelineSection';
 import {
   serializeEducationModule,
   serializeOrganizationsModule,
+  serializeWorkHistoryModule,
 } from '../utils/timelineSerializer';
 import {
   extractYouTubeId,
@@ -144,6 +146,29 @@ const ORG_CONFIG = {
   requiredError: 'Nama organisasi dan jabatan/peran wajib diisi.',
 };
 
+const WORK_CONFIG = {
+  target: 'work',
+  noun: 'pekerjaan',
+  pendingLogosKey: 'portfolio_pending_work_logos_v1',
+  logoPrefix: 'work-',
+  downloadName: 'workHistory.js',
+  localFile: 'src/data/workHistory.js',
+  addTitle: 'Tambah Riwayat Pekerjaan',
+  editPrefix: 'Edit Pekerjaan',
+  nameLabel: 'Nama Instansi / Perusahaan *',
+  namePlaceholder: 'Contoh: SMP Terpadu Al-Ittihadiyah Bogor',
+  roleLabel: 'Jabatan / Posisi *',
+  rolePlaceholder: 'Contoh: Guru Informatika',
+  periodPlaceholder: '2023 - Sekarang',
+  logoPreviewAlt: 'Preview logo instansi atau perusahaan',
+  descriptionPlaceholder:
+    'Tulis 1 poin per baris atau paragraf singkat, misalnya:\nMengajar mata pelajaran Informatika\nMengembangkan sistem digital sekolah',
+  submitLabel: 'Tambah Pekerjaan',
+  listTitle: 'Daftar Riwayat Pekerjaan',
+  emptyText: 'Belum ada riwayat pekerjaan yang ditambahkan.',
+  requiredError: 'Nama instansi/perusahaan dan jabatan/posisi wajib diisi.',
+};
+
 export default function AdminPage() {
   const {
     projects,
@@ -157,6 +182,7 @@ export default function AdminPage() {
   } = useProjects();
   const educationCtx = useEducation();
   const organizationCtx = useOrganizations();
+  const workCtx = useWorkHistory();
 
   const [auth, setAuth] = useState(null);
   const [checkingSession, setCheckingSession] = useState(true);
@@ -668,6 +694,19 @@ export default function AdminPage() {
           >
             Organisasi &amp; Logo ({organizationCtx.organizationList.length})
           </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'work'}
+            onClick={() => setActiveTab('work')}
+            className={
+              activeTab === 'work'
+                ? 'min-h-11 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold transition-colors'
+                : 'min-h-11 px-4 py-2 rounded-lg border border-stone-300 dark:border-stone-700 text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors'
+            }
+          >
+            Pekerjaan &amp; Logo ({workCtx.workHistoryList.length})
+          </button>
         </div>
 
         {activeTab === 'education' ? (
@@ -698,6 +737,22 @@ export default function AdminPage() {
             onResetToRepo={organizationCtx.resetOrganizationsToRepo}
             onMarkSynced={organizationCtx.markOrganizationsSynced}
             serializeModule={serializeOrganizationsModule}
+            auth={auth}
+            isDevServer={isDevServer}
+            onSessionExpired={() => setAuth(null)}
+          />
+        ) : activeTab === 'work' ? (
+          <AdminTimelineSection
+            key="work"
+            config={WORK_CONFIG}
+            items={workCtx.workHistoryList}
+            hasLocalOverride={workCtx.hasLocalWorkOverride}
+            onAdd={workCtx.addWorkHistory}
+            onUpdate={workCtx.updateWorkHistory}
+            onDelete={workCtx.deleteWorkHistory}
+            onResetToRepo={workCtx.resetWorkHistoryToRepo}
+            onMarkSynced={workCtx.markWorkHistorySynced}
+            serializeModule={serializeWorkHistoryModule}
             auth={auth}
             isDevServer={isDevServer}
             onSessionExpired={() => setAuth(null)}

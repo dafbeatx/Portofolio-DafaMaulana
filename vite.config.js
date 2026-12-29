@@ -81,6 +81,10 @@ function localAdminPlugin() {
                 marker: 'export const organizationList',
                 path: ['src', 'data', 'organizations.js'],
               },
+              work: {
+                marker: 'export const workHistoryList',
+                path: ['src', 'data', 'workHistory.js'],
+              },
             };
             const targetCfg = LOCAL_TARGETS[payload?.target] || LOCAL_TARGETS.projects;
             const expectedMarker = targetCfg.marker;

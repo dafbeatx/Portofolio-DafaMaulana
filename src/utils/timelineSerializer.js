@@ -26,3 +26,12 @@ export function serializeOrganizationsModule(list) {
     list,
   });
 }
+
+export function serializeWorkHistoryModule(list) {
+  return serializeTimelineModule({
+    title: 'DAFTAR RIWAYAT PEKERJAAN',
+    tabLabel: 'Pekerjaan',
+    exportName: 'workHistoryList',
+    list,
+  });
+}

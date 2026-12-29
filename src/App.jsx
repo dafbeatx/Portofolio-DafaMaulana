@@ -12,6 +12,7 @@ import ContactPage from './pages/ContactPage';
 import { ProjectsProvider } from './context/ProjectsContext';
 import { EducationProvider } from './context/EducationContext';
 import { OrganizationsProvider } from './context/OrganizationsContext';
+import { WorkHistoryProvider } from './context/WorkHistoryContext';
 
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
@@ -45,7 +46,8 @@ export default function App() {
     <ProjectsProvider>
       <EducationProvider>
         <OrganizationsProvider>
-          <HashRouter>
+          <WorkHistoryProvider>
+            <HashRouter>
         <ScrollToTop />
         <div className="relative isolate min-h-screen flex flex-col">
           <CyberPatternBg />
@@ -75,7 +77,8 @@ export default function App() {
           <Footer />
           <FloatingWhatsApp />
         </div>
-      </HashRouter>
+          </HashRouter>
+          </WorkHistoryProvider>
         </OrganizationsProvider>
       </EducationProvider>
     </ProjectsProvider>
