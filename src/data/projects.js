@@ -54,7 +54,28 @@ export const projects = [
     ],
     "link": null,
     "repoUrl": null,
-    "caseStudy": null
+    "caseStudy": {
+      "role": "Fotografer",
+      "goals": "Membuat galeri foto yang mendokumentasikan kegiatan sekolah, acara masyarakat, potret formal, dan arsitektur kawasan Bogor dengan pendekatan candid dan natural",
+      "context": "Proyek fotografi ini dilakukan untuk mengumpulkan hasil dokumentasi visual dari berbagai kegiatan di Bogor, menggunakan kamera Nikon D3100, Sony A6400, dan Canon EOS 650D",
+      "problem": "Tidak ada platform terpusat yang menampung foto-foto dokumenter tersebut sehingga sulit diakses oleh pihak sekolah, masyarakat, dan profesional arsitektur",
+      "problemSource": "Observasi selama proses pemotretan dan umpan balik dari sekolah serta komunitas lokal",
+      "framework": "Pendekatan storytelling visual dengan teknik candid, natural, serta proses kurasi berdasarkan tema dokumentasi, event, dan arsitektur",
+      "userNeeds": [
+        "Akses mudah ke koleksi foto dokumenter",
+        "Kualitas visual yang konsisten dan natural",
+        "Representasi autentik acara dan bangunan"
+      ],
+      "requirements": [
+        "Penggunaan kamera dengan resolusi tinggi",
+        "Pengolahan warna dan pencahayaan minimal untuk menjaga naturalitas",
+        "Pengorganisasian file berdasarkan kategori tema"
+      ],
+      "solution": "Menyusun galeri foto terstruktur yang mengkategorikan gambar menurut tema (dokumentasi sekolah, event masyarakat, potret formal, arsitektur) dan menampilkan hasil mentah dengan sedikit penyuntingan untuk mempertahankan kesan candid",
+      "deliverables": [],
+      "challenge": "Mengelola volume foto dari berbagai acara, menjaga konsistensi estetika meski menggunakan tiga jenis kamera, serta memastikan penyimpanan dan penataan file yang rapi",
+      "impact": "Menyediakan arsip visual yang dapat diakses oleh sekolah, masyarakat, dan profesional arsitektur, meningkatkan pemahaman tentang kegiatan lokal dan nilai estetika kawasan Bogor"
+    }
   },
   {
     "id": 6,
