@@ -109,86 +109,92 @@
   animation-delay: 4s;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-blob,
-  .uiverse-cyber-pattern,
-  .editor-caret,
-  .page-edit-enter,
-  .page-edit-sweep {
-    animation: none !important;
-  }
-  .edit-reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
+@keyframes editor-caret-blink {
+  0%, 48% { opacity: 1; }
+  50%, 100% { opacity: 0; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes editor-caret-blink {
-    0%, 48% { opacity: 1; }
-    50%, 100% { opacity: 0; }
-  }
+.editor-caret {
+  animation: editor-caret-blink 0.9s steps(1, end) infinite;
+}
 
-  .editor-caret {
-    animation: editor-caret-blink 0.9s steps(1, end) infinite;
-  }
+@keyframes editor-marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
 
-  @keyframes page-edit-in {
-    0% {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+.editor-marquee {
+  animation: editor-marquee-scroll 24s linear infinite;
+}
 
-  .page-edit-enter {
-    animation: page-edit-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
+.editor-marquee:hover {
+  animation-play-state: paused;
+}
 
-  @keyframes page-sweep-bar {
-    0% {
-      transform: scaleX(0);
-      opacity: 0.95;
-    }
-    70% {
-      transform: scaleX(1);
-      opacity: 0.95;
-    }
-    100% {
-      transform: scaleX(1);
-      opacity: 0;
-    }
-  }
-
-  .page-edit-sweep {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    z-index: 60;
-    background: linear-gradient(90deg, #4f46e5, #818cf8);
-    transform-origin: left center;
-    pointer-events: none;
-    animation: page-sweep-bar 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  .edit-reveal {
+@keyframes page-edit-in {
+  0% {
     opacity: 0;
-    transform: translateY(18px);
-    transition:
-      opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(14px);
   }
-
-  .edit-reveal.is-visible {
+  100% {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.page-edit-enter {
+  animation: page-edit-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-sweep-bar {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  75% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+.page-edit-sweep {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 60;
+  background: linear-gradient(90deg, #4f46e5, #818cf8);
+  transform-origin: left center;
+  pointer-events: none;
+  animation: page-sweep-bar 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes edit-border-flash {
+  0% {
+    box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 1px rgba(99, 102, 241, 0);
+  }
+}
+
+.edit-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edit-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: edit-border-flash 0.75s ease-out;
 }
 
 /*

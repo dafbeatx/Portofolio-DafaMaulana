@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { profileData } from '../data/profile';
 import { useProjects } from '../context/ProjectsContext';
 import { getYouTubeThumbnail, normalizeImageUrl } from '../utils/projectsSerializer';
-import { ScrollReveal, TypedText } from '../components/LiveEditMotion';
+import { EditorRunningText, LiveEditHeadline, ScrollReveal } from '../components/LiveEditMotion';
 
 export default function HomePage() {
   const { projects } = useProjects();
@@ -32,13 +32,12 @@ export default function HomePage() {
             />
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-stone-900 dark:text-white tracking-tight mb-3">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-stone-900 dark:text-white tracking-tight mb-4">
             {profileData.headlinePrefix}{' '}
-            <span className="text-indigo-600 dark:text-indigo-400">{profileData.name}</span>
+            <span className="text-indigo-600 dark:text-indigo-400">
+              <LiveEditHeadline text={profileData.name} />
+            </span>
           </h1>
-          <p className="text-base sm:text-lg mb-4 min-h-8 flex items-center justify-center">
-            <TypedText />
-          </p>
           <p className="max-w-xl text-base sm:text-lg text-stone-600 dark:text-stone-300 mb-8 leading-relaxed">
             {profileData.tagline}
           </p>
@@ -59,7 +58,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-14 md:py-20 bg-white/90 dark:bg-stone-950/70 border-t border-stone-200 dark:border-stone-800/80 transition-colors duration-500">
+      <EditorRunningText />
+
+      <section className="py-14 md:py-20 bg-white/90 dark:bg-stone-950/70 border-b border-stone-200 dark:border-stone-800/80 transition-colors duration-500">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-baseline justify-between gap-4 mb-10 pb-4 border-b border-stone-200 dark:border-stone-800">
             <div>
