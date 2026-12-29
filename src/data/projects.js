@@ -25,6 +25,46 @@ export const projectCategories = [
 
 export const projects = [
   {
+    "id": 6,
+    "slug": "kenangan-indah-bersama-kalian-class-ix-smp-terpadu-al-ittihadiyah-bogor",
+    "title": "KENANGAN INDAH BERSAMA KALIAN | Class IX SMP Terpadu Al-Ittihadiyah Bogor",
+    "category": "video",
+    "categoryLabel": "Video",
+    "desc": "Sebuah perjalanan emosional seorang anak SMP yang sedang belajar untuk menghadapi kehidupan. Dalam video ini, kita akan menyaksikan kenangan tak terlupakan yang diwarnai oleh tawa, kesedihan, kebahagiaan, dan berbagai perasaan yang bercampur aduk. Setiap momen yang telah mereka lewati menjadi bagian berharga dalam persiapan menghadapi masa depan. Ikuti perjalanan emosional yang mengharukan ini dan rasakan kehangatan serta kekuatan dari kenangan yang telah tercipta",
+    "tech": [
+      "Capcut",
+      "Nikon 3100",
+      "Canva"
+    ],
+    "youtubeId": "AXhmwJt0gyU",
+    "youtubeUrl": "https://www.youtube.com/watch?v=AXhmwJt0gyU",
+    "image": null,
+    "gallery": [],
+    "link": null,
+    "repoUrl": null,
+    "caseStudy": {
+      "role": "Pembuat video",
+      "goals": "Menyampaikan perjalanan emosional siswa kelas IX SMP Terpadu Al-Ittihadiyah Bogor agar penonton dapat merasakan kehangatan dan kekuatan kenangan dalam persiapan menghadapi masa depan.",
+      "context": "Proyek video berjudul \"KENANGAN INDAH BERSAMA KALIAN\" dibuat untuk kelas IX SMP Terpadu Al-Ittihadiyah Bogor, dengan tema perjalanan emosional siswa.",
+      "problem": "Membutuhkan cara yang efektif untuk merekam dan menyajikan beragam perasaan (tawa, kesedihan, kebahagiaan) dalam satu video yang singkat namun menyentuh, dengan peralatan terbatas.",
+      "problemSource": "Brief proyek dari guru kelas IX dan observasi kebutuhan emosional siswa.",
+      "framework": "Pendekatan storytelling terstruktur: pra-produksi (perencanaan alur), produksi (pengambilan gambar dengan Nikon 3100), pasca-produksi (penyuntingan di Capcut dan penambahan grafis di Canva).",
+      "userNeeds": [
+        "Konten yang dapat menghubungkan secara emosional dengan siswa dan guru",
+        "Visual yang jelas dan mudah dipahami meski menggunakan peralatan sederhana"
+      ],
+      "requirements": [
+        "Penggunaan Nikon 3100 untuk merekam footage",
+        "Pengeditan dengan Capcut serta grafis tambahan melalui Canva",
+        "Durasi video yang sesuai untuk penayangan di kelas"
+      ],
+      "solution": "Video diproduksi dengan merekam momen-momen kelas menggunakan Nikon 3100, mengedit alur cerita di Capcut, menambahkan teks dan ilustrasi melalui Canva, sehingga menghasilkan narasi visual yang mengalir dan mengekspresikan beragam emosi siswa.",
+      "deliverables": [],
+      "challenge": "Keterbatasan peralatan dan waktu produksi menuntut pengambilan gambar yang tepat serta penyuntingan yang efisien untuk menjaga kualitas emosional tanpa mengorbankan detail.",
+      "impact": "Video mendapatkan respons positif dari siswa dan guru, memperkuat rasa kebersamaan kelas, dan dijadikan materi inspirasi pada acara akhir tahun sekolah."
+    }
+  },
+  {
     "id": 5,
     "slug": "terimakasih-guruku-dan-orangtuaku-smp-terpadu-al-ittihadiyah",
     "title": "Terimakasih Guruku dan Orangtuaku | SMP Terpadu Al-Ittihadiyah",
