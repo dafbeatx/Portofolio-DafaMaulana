@@ -264,7 +264,7 @@ export const projects = [
   {
     "id": 2,
     "slug": "video-dokumenter-kkn",
-    "title": "Video Dokumenter KKN",
+    "title": "Dokumenter KKM 17 IUQI Desa Curug Jasinga | 2023",
     "category": "video",
     "categoryLabel": "Video",
     "desc": "Dokumentasi lapangan kegiatan pengabdian masyarakat di Desa Curug, Jasinga, Bogor.",
@@ -285,6 +285,8 @@ export const projects = [
       "problem": "Banyak program kerja berjalan sepanjang masa KKN; tanpa rangkuman visual yang terstruktur, cerita keterlibatan warga dan hasil kegiatan sulit tersampaikan dalam satu video.",
       "problemSource": "Kebutuhan laporan visual tim KKN untuk mendokumentasikan kegiatan di masyarakat secara utuh.",
       "framework": "Storytelling Dokumenter Lapangan (Klasifikasi Klip Program -> Desain Grafis Pengantar -> Penyuntingan Narasi Visual)",
+      "userNeeds": [],
+      "requirements": [],
       "solution": "Mengelompokkan rekaman berdasarkan alur kegiatan di desa, menambahkan elemen grafis pengantar dari Canva, dan menyunting alur cerita di CapCut.",
       "deliverables": [
         "Dokumentasi foto dan video aktivitas harian bersama warga",
@@ -293,6 +295,7 @@ export const projects = [
       ],
       "challenge": "Menyaring rekaman berjam-jam di lapangan menjadi cerita berdurasi ringkas yang tetap mewakili seluruh program.",
       "impact": "Mendokumentasikan rekam jejak pengabdian tim KKN dan interaksi bersama warga Desa Curug."
-    }
+    },
+    "gallery": []
   }
 ];
