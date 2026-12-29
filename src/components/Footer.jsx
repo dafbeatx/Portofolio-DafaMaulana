@@ -23,7 +23,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <p className="text-sm text-stone-400">© 2026 {profileData.name}.</p>
+        <p className="text-sm text-stone-400">© 2025 {profileData.name}.</p>
       </div>
     </footer>
   );
