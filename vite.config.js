@@ -68,9 +68,23 @@ function localAdminPlugin() {
           if (aborted) return;
           try {
             const payload = JSON.parse(body);
-            const isEducation = payload?.target === 'education';
-            const expectedMarker = isEducation ? 'export const educationList' : 'export const projects';
-            const relativeTarget = isEducation ? ['src', 'data', 'education.js'] : ['src', 'data', 'projects.js'];
+            const LOCAL_TARGETS = {
+              projects: {
+                marker: 'export const projects',
+                path: ['src', 'data', 'projects.js'],
+              },
+              education: {
+                marker: 'export const educationList',
+                path: ['src', 'data', 'education.js'],
+              },
+              organizations: {
+                marker: 'export const organizationList',
+                path: ['src', 'data', 'organizations.js'],
+              },
+            };
+            const targetCfg = LOCAL_TARGETS[payload?.target] || LOCAL_TARGETS.projects;
+            const expectedMarker = targetCfg.marker;
+            const relativeTarget = targetCfg.path;
 
             if (typeof payload.code !== 'string' || !payload.code.includes(expectedMarker)) {
               res.statusCode = 400;

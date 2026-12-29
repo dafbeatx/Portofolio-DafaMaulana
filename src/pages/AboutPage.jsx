@@ -3,13 +3,97 @@ import { Link } from 'react-router-dom';
 import { profileData } from '../data/profile';
 import { useProjects } from '../context/ProjectsContext';
 import { useEducation } from '../context/EducationContext';
+import { useOrganizations } from '../context/OrganizationsContext';
 import { SkillsRadarChart, ToolsBarChart } from '../components/SkillCharts';
 import { ScrollReveal } from '../components/LiveEditMotion';
 import { normalizeImageUrl } from '../utils/projectsSerializer';
 
+function TimelineSection({ title, subtitle, items, emptyText, fallbackChar, sectionClassName }) {
+  return (
+    <section className={sectionClassName}>
+      <ScrollReveal className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold text-stone-900 dark:text-white">{title}</h2>
+          <p className="text-sm text-stone-600 dark:text-stone-400 mt-1">{subtitle}</p>
+        </div>
+
+        {items.length === 0 ? (
+          <p className="text-sm text-stone-500 dark:text-stone-400 py-6 border-y border-stone-200 dark:border-stone-800">
+            {emptyText}
+          </p>
+        ) : (
+          <div className="divide-y divide-stone-200 dark:divide-stone-800 border-y border-stone-200 dark:border-stone-800">
+            {items.map((item) => {
+              const logoSrc = item.logo ? normalizeImageUrl(item.logo) : null;
+              const initial = (item.institution || fallbackChar).trim().charAt(0).toUpperCase();
+              const noteLines = String(item.description || '')
+                .split('\n')
+                .map((line) => line.replace(/^\s*(?:\d+[.)]|[-•*])\s*/, '').trim())
+                .filter(Boolean);
+
+              return (
+                <article key={item.id} className="py-6 flex items-start gap-4 sm:gap-5">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 p-1.5 shrink-0 flex items-center justify-center overflow-hidden">
+                    {logoSrc ? (
+                      <img
+                        src={logoSrc}
+                        alt={`Logo ${item.institution}`}
+                        width="56"
+                        height="56"
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-contain"
+                      />
+                    ) : (
+                      <span className="text-base font-bold text-indigo-600 dark:text-indigo-400">
+                        {initial}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                      <h3 className="text-base sm:text-lg font-bold text-stone-900 dark:text-white">
+                        {item.institution}
+                      </h3>
+                      {item.period && (
+                        <span className="text-xs font-medium text-indigo-600 dark:text-indigo-400 shrink-0">
+                          {item.period}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-sm font-medium text-stone-700 dark:text-stone-300">
+                      {item.degree}
+                    </p>
+                    {noteLines.length === 1 && (
+                      <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed pt-1">
+                        {noteLines[0]}
+                      </p>
+                    )}
+                    {noteLines.length > 1 && (
+                      <ul className="pt-1.5 space-y-1 text-sm text-stone-600 dark:text-stone-400 list-disc pl-5">
+                        {noteLines.map((line, i) => (
+                          <li key={i} className="leading-relaxed">
+                            {line}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </ScrollReveal>
+    </section>
+  );
+}
+
 export default function AboutPage({ isDark }) {
   const { projects } = useProjects();
   const { educationList } = useEducation();
+  const { organizationList } = useOrganizations();
 
   const stats = useMemo(() => {
     const uniqueTools = new Set();
@@ -92,89 +176,23 @@ export default function AboutPage({ isDark }) {
         </div>
       </section>
 
-      {/* Pendidikan */}
-      <section className="py-14 bg-white/75 dark:bg-stone-950/50 border-b border-stone-200 dark:border-stone-800/80 transition-colors duration-500">
-        <ScrollReveal className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
-            <h2 className="text-2xl font-bold text-stone-900 dark:text-white">Pendidikan</h2>
-            <p className="text-sm text-stone-600 dark:text-stone-400 mt-1">
-              Riwayat pendidikan formal dan kegiatan organisasi sekolah.
-            </p>
-          </div>
+      <TimelineSection
+        title="Pendidikan"
+        subtitle="Riwayat pendidikan formal dan kegiatan organisasi sekolah."
+        items={educationList}
+        emptyText="Riwayat pendidikan belum ditambahkan."
+        fallbackChar="P"
+        sectionClassName="py-14 bg-white/75 dark:bg-stone-950/50 border-b border-stone-200 dark:border-stone-800/80 transition-colors duration-500"
+      />
 
-          {educationList.length === 0 ? (
-            <p className="text-sm text-stone-500 dark:text-stone-400 py-6 border-y border-stone-200 dark:border-stone-800">
-              Riwayat pendidikan belum ditambahkan.
-            </p>
-          ) : (
-            <div className="divide-y divide-stone-200 dark:divide-stone-800 border-y border-stone-200 dark:border-stone-800">
-              {educationList.map((edu) => {
-                const logoSrc = edu.logo ? normalizeImageUrl(edu.logo) : null;
-                const initial = (edu.institution || 'P').trim().charAt(0).toUpperCase();
-                const noteLines = String(edu.description || '')
-                  .split('\n')
-                  .map((line) => line.replace(/^\s*(?:\d+[.)]|[-•*])\s*/, '').trim())
-                  .filter(Boolean);
-
-                return (
-                  <article
-                    key={edu.id}
-                    className="py-6 flex items-start gap-4 sm:gap-5"
-                  >
-                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 p-1.5 shrink-0 flex items-center justify-center overflow-hidden">
-                      {logoSrc ? (
-                        <img
-                          src={logoSrc}
-                          alt={`Logo ${edu.institution}`}
-                          width="56"
-                          height="56"
-                          loading="lazy"
-                          referrerPolicy="no-referrer"
-                          className="w-full h-full object-contain"
-                        />
-                      ) : (
-                        <span className="text-base font-bold text-indigo-600 dark:text-indigo-400">
-                          {initial}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="min-w-0 flex-1 space-y-1.5">
-                      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                        <h3 className="text-base sm:text-lg font-bold text-stone-900 dark:text-white">
-                          {edu.institution}
-                        </h3>
-                        {edu.period && (
-                          <span className="text-xs font-medium text-indigo-600 dark:text-indigo-400 shrink-0">
-                            {edu.period}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-sm font-medium text-stone-700 dark:text-stone-300">
-                        {edu.degree}
-                      </p>
-                      {noteLines.length === 1 && (
-                        <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed pt-1">
-                          {noteLines[0]}
-                        </p>
-                      )}
-                      {noteLines.length > 1 && (
-                        <ul className="pt-1.5 space-y-1 text-sm text-stone-600 dark:text-stone-400 list-disc pl-5">
-                          {noteLines.map((line, i) => (
-                            <li key={i} className="leading-relaxed">
-                              {line}
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          )}
-        </ScrollReveal>
-      </section>
+      <TimelineSection
+        title="Organisasi"
+        subtitle="Keterlibatan aktif dan peran kepengurusan organisasi."
+        items={organizationList}
+        emptyText="Pengalaman organisasi belum ditambahkan."
+        fallbackChar="O"
+        sectionClassName="py-14 bg-white/90 dark:bg-stone-950/70 border-b border-stone-200 dark:border-stone-800/80 transition-colors duration-500"
+      />
 
       <section className="py-14 bg-stone-50 dark:bg-transparent transition-colors duration-500">
         <ScrollReveal className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">

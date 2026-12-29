@@ -1,8 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useProjects } from '../context/ProjectsContext';
+import { useEducation } from '../context/EducationContext';
+import { useOrganizations } from '../context/OrganizationsContext';
 import AdminLogin from '../components/AdminLogin';
-import AdminEducationSection from '../components/AdminEducationSection';
+import AdminTimelineSection from '../components/AdminTimelineSection';
+import {
+  serializeEducationModule,
+  serializeOrganizationsModule,
+} from '../utils/timelineSerializer';
 import {
   extractYouTubeId,
   normalizeImageUrl,
@@ -92,6 +98,52 @@ const emptyForm = {
   impact: '',
 };
 
+const EDU_CONFIG = {
+  target: 'education',
+  noun: 'pendidikan',
+  pendingLogosKey: 'portfolio_pending_edu_logos_v1',
+  logoPrefix: 'edu-',
+  downloadName: 'education.js',
+  localFile: 'src/data/education.js',
+  addTitle: 'Tambah Riwayat Pendidikan',
+  editPrefix: 'Edit Pendidikan',
+  nameLabel: 'Nama Sekolah / Universitas *',
+  namePlaceholder: 'Contoh: Universitas Ibn Khaldun Bogor',
+  roleLabel: 'Jenjang / Jurusan *',
+  rolePlaceholder: 'Contoh: S1 Pendidikan Teknologi Informasi',
+  periodPlaceholder: '2020 - 2024',
+  logoPreviewAlt: 'Preview logo institusi',
+  descriptionPlaceholder:
+    'Tulis 1 poin per baris atau paragraf singkat, misalnya:\nWakil Ketua Ekstrakurikuler Jurnalistik\nAnggota Palang Merah Remaja (PMR)',
+  submitLabel: 'Tambah Pendidikan',
+  listTitle: 'Daftar Pendidikan',
+  emptyText: 'Belum ada riwayat pendidikan yang ditambahkan.',
+  requiredError: 'Nama sekolah/kampus dan jenjang/jurusan wajib diisi.',
+};
+
+const ORG_CONFIG = {
+  target: 'organizations',
+  noun: 'organisasi',
+  pendingLogosKey: 'portfolio_pending_org_logos_v1',
+  logoPrefix: 'org-',
+  downloadName: 'organizations.js',
+  localFile: 'src/data/organizations.js',
+  addTitle: 'Tambah Pengalaman Organisasi',
+  editPrefix: 'Edit Organisasi',
+  nameLabel: 'Nama Organisasi *',
+  namePlaceholder: 'Contoh: Mafindo Bogor',
+  roleLabel: 'Jabatan / Peran *',
+  rolePlaceholder: 'Contoh: Ketua Bidang Komunikasi dan Kampanye (Periode 2026 - 2029)',
+  periodPlaceholder: '2024 - Sekarang',
+  logoPreviewAlt: 'Preview logo organisasi',
+  descriptionPlaceholder:
+    'Tulis 1 poin per baris atau paragraf singkat, misalnya:\nBergabung sejak 2024 di tim dokumenter\nMenjabat Ketua Bidang Komunikasi dan Kampanye',
+  submitLabel: 'Tambah Organisasi',
+  listTitle: 'Daftar Organisasi',
+  emptyText: 'Belum ada pengalaman organisasi yang ditambahkan.',
+  requiredError: 'Nama organisasi dan jabatan/peran wajib diisi.',
+};
+
 export default function AdminPage() {
   const {
     projects,
@@ -103,6 +155,8 @@ export default function AdminPage() {
     resetToRepoData,
     markSyncedWithRepo,
   } = useProjects();
+  const educationCtx = useEducation();
+  const organizationCtx = useOrganizations();
 
   const [auth, setAuth] = useState(null);
   const [checkingSession, setCheckingSession] = useState(true);
@@ -559,10 +613,10 @@ export default function AdminPage() {
 
           <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
             <Link
-              to={activeTab === 'education' ? '/tentang' : '/proyek'}
+              to={activeTab === 'projects' ? '/proyek' : '/tentang'}
               className="inline-flex items-center min-h-11 px-4 py-2 rounded-lg border border-stone-300 dark:border-stone-700 text-sm font-semibold text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800"
             >
-              {activeTab === 'education' ? 'Lihat Tentang & Data' : 'Lihat Galeri'}
+              {activeTab === 'projects' ? 'Lihat Galeri' : 'Lihat Tentang & Data'}
             </Link>
             <button
               type="button"
@@ -574,7 +628,7 @@ export default function AdminPage() {
           </div>
         </header>
 
-        <div role="tablist" aria-label="Bagian admin" className="flex gap-2">
+        <div role="tablist" aria-label="Bagian admin" className="flex flex-wrap gap-2">
           <button
             type="button"
             role="tab"
@@ -599,12 +653,51 @@ export default function AdminPage() {
                 : 'min-h-11 px-4 py-2 rounded-lg border border-stone-300 dark:border-stone-700 text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors'
             }
           >
-            Pendidikan &amp; Logo
+            Pendidikan &amp; Logo ({educationCtx.educationList.length})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'organizations'}
+            onClick={() => setActiveTab('organizations')}
+            className={
+              activeTab === 'organizations'
+                ? 'min-h-11 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold transition-colors'
+                : 'min-h-11 px-4 py-2 rounded-lg border border-stone-300 dark:border-stone-700 text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors'
+            }
+          >
+            Organisasi &amp; Logo ({organizationCtx.organizationList.length})
           </button>
         </div>
 
         {activeTab === 'education' ? (
-          <AdminEducationSection
+          <AdminTimelineSection
+            key="education"
+            config={EDU_CONFIG}
+            items={educationCtx.educationList}
+            hasLocalOverride={educationCtx.hasLocalEduOverride}
+            onAdd={educationCtx.addEducation}
+            onUpdate={educationCtx.updateEducation}
+            onDelete={educationCtx.deleteEducation}
+            onResetToRepo={educationCtx.resetEducationToRepo}
+            onMarkSynced={educationCtx.markEducationSynced}
+            serializeModule={serializeEducationModule}
+            auth={auth}
+            isDevServer={isDevServer}
+            onSessionExpired={() => setAuth(null)}
+          />
+        ) : activeTab === 'organizations' ? (
+          <AdminTimelineSection
+            key="organizations"
+            config={ORG_CONFIG}
+            items={organizationCtx.organizationList}
+            hasLocalOverride={organizationCtx.hasLocalOrgOverride}
+            onAdd={organizationCtx.addOrganization}
+            onUpdate={organizationCtx.updateOrganization}
+            onDelete={organizationCtx.deleteOrganization}
+            onResetToRepo={organizationCtx.resetOrganizationsToRepo}
+            onMarkSynced={organizationCtx.markOrganizationsSynced}
+            serializeModule={serializeOrganizationsModule}
             auth={auth}
             isDevServer={isDevServer}
             onSessionExpired={() => setAuth(null)}

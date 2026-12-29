@@ -12,6 +12,11 @@ const TARGET_CONFIG = {
     requiredMarker: 'export const educationList',
     defaultMessage: 'admin: perbarui riwayat pendidikan',
   },
+  organizations: {
+    repoPath: 'src/data/organizations.js',
+    requiredMarker: 'export const organizationList',
+    defaultMessage: 'admin: perbarui riwayat organisasi',
+  },
 };
 
 async function githubUpsertFile({ owner, repo, branch, token, repoPath, base64Content, message }) {
@@ -76,7 +81,7 @@ export default async function handler(req, res) {
 
   try {
     const payload = await readJsonBody(req, 5 * 1024 * 1024);
-    const targetKey = payload?.target === 'education' ? 'education' : 'projects';
+    const targetKey = TARGET_CONFIG[payload?.target] ? payload.target : 'projects';
     const targetCfg = TARGET_CONFIG[targetKey];
 
     if (typeof payload.code !== 'string' || !payload.code.includes(targetCfg.requiredMarker)) {

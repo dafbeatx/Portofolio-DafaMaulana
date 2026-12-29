@@ -1,13 +1,9 @@
 import { useState } from 'react';
-import { useEducation } from '../context/EducationContext';
-import { serializeEducationModule } from '../utils/educationSerializer';
 import { normalizeImageUrl, slugify } from '../utils/projectsSerializer';
 
-const PENDING_EDU_LOGOS_KEY = 'portfolio_pending_edu_logos_v1';
-
-function loadPendingLogos() {
+function loadPendingLogos(storageKey) {
   try {
-    const raw = localStorage.getItem(PENDING_EDU_LOGOS_KEY);
+    const raw = localStorage.getItem(storageKey);
     return raw ? JSON.parse(raw) : {};
   } catch {
     return {};
@@ -20,9 +16,10 @@ function compressLogo(file, maxSize = 512, quality = 0.86) {
     const img = new Image();
     img.onload = () => {
       URL.revokeObjectURL(objectUrl);
-      const scale = Math.max(img.width, img.height) > maxSize
-        ? maxSize / Math.max(img.width, img.height)
-        : 1;
+      const scale =
+        Math.max(img.width, img.height) > maxSize
+          ? maxSize / Math.max(img.width, img.height)
+          : 1;
       const width = Math.round(img.width * scale);
       const height = Math.round(img.height * scale);
 
@@ -53,7 +50,7 @@ function compressLogo(file, maxSize = 512, quality = 0.86) {
   });
 }
 
-const emptyEduForm = {
+const emptyForm = {
   id: null,
   institution: '',
   degree: '',
@@ -62,19 +59,22 @@ const emptyEduForm = {
   description: '',
 };
 
-export default function AdminEducationSection({ auth, isDevServer, onSessionExpired }) {
-  const {
-    educationList,
-    hasLocalEduOverride,
-    addEducation,
-    updateEducation,
-    deleteEducation,
-    resetEducationToRepo,
-    markEducationSynced,
-  } = useEducation();
-
-  const [form, setForm] = useState(emptyEduForm);
-  const [pendingLogos, setPendingLogos] = useState(loadPendingLogos);
+export default function AdminTimelineSection({
+  config,
+  items,
+  hasLocalOverride,
+  onAdd,
+  onUpdate,
+  onDelete,
+  onResetToRepo,
+  onMarkSynced,
+  serializeModule,
+  auth,
+  isDevServer,
+  onSessionExpired,
+}) {
+  const [form, setForm] = useState(emptyForm);
+  const [pendingLogos, setPendingLogos] = useState(() => loadPendingLogos(config.pendingLogosKey));
   const [confirmDeleteId, setConfirmDeleteId] = useState(null);
   const [statusMsg, setStatusMsg] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
@@ -82,7 +82,7 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
   const savePendingLogos = (nextMap) => {
     setPendingLogos(nextMap);
     try {
-      localStorage.setItem(PENDING_EDU_LOGOS_KEY, JSON.stringify(nextMap));
+      localStorage.setItem(config.pendingLogosKey, JSON.stringify(nextMap));
     } catch {
       // Ignore quota errors
     }
@@ -100,8 +100,8 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
       const { dataUrl, base64, ext } = await compressLogo(file);
       const base =
         slugify(form.institution || file.name.replace(/\.[^.]+$/, '')) ||
-        `institusi-${Date.now()}`;
-      const safeFileName = `edu-${base}.${ext}`;
+        `${config.logoPrefix}${Date.now()}`;
+      const safeFileName = `${config.logoPrefix}${base}.${ext}`;
       const targetPath = `Picture/${safeFileName}`;
 
       savePendingLogos({
@@ -120,7 +120,7 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
     }
   };
 
-  const prepareRepoEducationAndImages = (list) => {
+  const prepareRepoItemsAndImages = (list) => {
     const imagesToUpload = [];
     const repoReadyList = list.map((item) => {
       if (typeof item.logo === 'string' && item.logo.startsWith('data:')) {
@@ -138,11 +138,11 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
     return { repoReadyList, imagesToUpload };
   };
 
-  const persistEducation = async (nextList, commitMessage) => {
+  const persistItems = async (nextList, commitMessage) => {
     setIsSaving(true);
     try {
-      const { repoReadyList, imagesToUpload } = prepareRepoEducationAndImages(nextList);
-      const code = serializeEducationModule(repoReadyList);
+      const { repoReadyList, imagesToUpload } = prepareRepoItemsAndImages(nextList);
+      const code = serializeModule(repoReadyList);
       const endpoint =
         auth.mode === 'dev' && isDevServer ? '/__admin/save-projects' : '/api/admin-save';
 
@@ -151,7 +151,7 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
         body: JSON.stringify({
-          target: 'education',
+          target: config.target,
           code,
           images: imagesToUpload,
           commitMessage,
@@ -160,11 +160,11 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         if (res.status === 401) onSessionExpired?.();
-        throw new Error(data.error || 'Gagal menyimpan data pendidikan.');
+        throw new Error(data.error || `Gagal menyimpan data ${config.noun}.`);
       }
 
       savePendingLogos({});
-      markEducationSynced(repoReadyList);
+      onMarkSynced(repoReadyList);
     } finally {
       setIsSaving(false);
     }
@@ -177,14 +177,13 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
     if (!institution || !degree) {
       setStatusMsg({
         type: 'error',
-        text: 'Nama sekolah/kampus dan jenjang/jurusan wajib diisi.',
+        text: config.requiredError,
       });
       return;
     }
 
     const nextId =
-      form.id ??
-      educationList.reduce((max, item) => (item.id > max ? item.id : max), 0) + 1;
+      form.id ?? items.reduce((max, item) => (item.id > max ? item.id : max), 0) + 1;
 
     const cleanLogo = form.logo.trim()
       ? form.logo.trim().startsWith('data:')
@@ -204,18 +203,18 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
     try {
       let nextList;
       if (form.id) {
-        updateEducation(form.id, payload);
-        nextList = educationList.map((item) =>
+        onUpdate(form.id, payload);
+        nextList = items.map((item) =>
           item.id === form.id ? { ...item, ...payload } : item
         );
       } else {
-        addEducation(payload);
-        nextList = [payload, ...educationList];
+        onAdd(payload);
+        nextList = [payload, ...items];
       }
 
-      await persistEducation(
+      await persistItems(
         nextList,
-        `${form.id ? 'admin: ubah' : 'admin: tambah'} pendidikan ${payload.institution}`
+        `${form.id ? 'admin: ubah' : 'admin: tambah'} ${config.noun} ${payload.institution}`
       );
 
       setStatusMsg({
@@ -223,32 +222,32 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
         text:
           auth.mode === 'totp'
             ? `"${payload.institution}" otomatis disimpan dan di-commit ke GitHub.`
-            : `"${payload.institution}" otomatis disimpan ke src/data/education.js.`,
+            : `"${payload.institution}" otomatis disimpan ke ${config.localFile}.`,
       });
-      setForm(emptyEduForm);
+      setForm(emptyForm);
     } catch (err) {
       setStatusMsg({ type: 'error', text: err.message });
     }
   };
 
   const handleDelete = async (id) => {
-    const target = educationList.find((item) => item.id === id);
-    const nextList = educationList.filter((item) => item.id !== id);
-    deleteEducation(id);
+    const target = items.find((item) => item.id === id);
+    const nextList = items.filter((item) => item.id !== id);
+    onDelete(id);
     setConfirmDeleteId(null);
-    if (form.id === id) setForm(emptyEduForm);
+    if (form.id === id) setForm(emptyForm);
 
     try {
-      await persistEducation(
+      await persistItems(
         nextList,
-        `admin: hapus pendidikan ${target?.institution || id}`
+        `admin: hapus ${config.noun} ${target?.institution || id}`
       );
       setStatusMsg({
         type: 'success',
         text:
           auth.mode === 'totp'
-            ? 'Data pendidikan dihapus dan otomatis di-commit ke GitHub.'
-            : 'Data pendidikan dihapus dan src/data/education.js diperbarui.',
+            ? `Data ${config.noun} dihapus dan otomatis di-commit ke GitHub.`
+            : `Data ${config.noun} dihapus dan ${config.localFile} diperbarui.`,
       });
     } catch (err) {
       setStatusMsg({ type: 'error', text: err.message });
@@ -256,13 +255,13 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
   };
 
   const handleDownload = () => {
-    const { repoReadyList } = prepareRepoEducationAndImages(educationList);
-    const code = serializeEducationModule(repoReadyList);
+    const { repoReadyList } = prepareRepoItemsAndImages(items);
+    const code = serializeModule(repoReadyList);
     const blob = new Blob([code], { type: 'application/javascript;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'education.js';
+    a.download = config.downloadName;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -276,6 +275,8 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
       : statusMsg?.type === 'success'
       ? 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-200 border-green-200 dark:border-green-800'
       : 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-200 border-indigo-200 dark:border-indigo-800';
+
+  const idPrefix = config.target;
 
   return (
     <div className="space-y-10">
@@ -291,12 +292,12 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
       >
         <div className="flex items-center justify-between gap-4">
           <h2 className="text-lg font-bold text-stone-900 dark:text-white">
-            {form.id ? `Edit Pendidikan: ${form.institution}` : 'Tambah Riwayat Pendidikan'}
+            {form.id ? `${config.editPrefix}: ${form.institution}` : config.addTitle}
           </h2>
           {form.id && (
             <button
               type="button"
-              onClick={() => setForm(emptyEduForm)}
+              onClick={() => setForm(emptyForm)}
               className="min-h-11 px-3 text-sm font-medium text-stone-600 dark:text-stone-300 hover:underline"
             >
               Batal Edit
@@ -306,31 +307,31 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="edu-inst" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
-              Nama Sekolah / Universitas *
+            <label htmlFor={`${idPrefix}-inst`} className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
+              {config.nameLabel}
             </label>
             <input
-              id="edu-inst"
+              id={`${idPrefix}-inst`}
               type="text"
               required
               value={form.institution}
               onChange={(e) => setForm((prev) => ({ ...prev, institution: e.target.value }))}
-              placeholder="Contoh: Universitas Ibn Khaldun Bogor"
+              placeholder={config.namePlaceholder}
               className={inputClass}
             />
           </div>
 
           <div>
-            <label htmlFor="edu-degree" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
-              Jenjang / Jurusan *
+            <label htmlFor={`${idPrefix}-degree`} className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
+              {config.roleLabel}
             </label>
             <input
-              id="edu-degree"
+              id={`${idPrefix}-degree`}
               type="text"
               required
               value={form.degree}
               onChange={(e) => setForm((prev) => ({ ...prev, degree: e.target.value }))}
-              placeholder="Contoh: S1 Pendidikan Teknologi Informasi"
+              placeholder={config.rolePlaceholder}
               className={inputClass}
             />
           </div>
@@ -338,25 +339,25 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label htmlFor="edu-period" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
+            <label htmlFor={`${idPrefix}-period`} className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
               Tahun / Periode
             </label>
             <input
-              id="edu-period"
+              id={`${idPrefix}-period`}
               type="text"
               value={form.period}
               onChange={(e) => setForm((prev) => ({ ...prev, period: e.target.value }))}
-              placeholder="2020 - 2024"
+              placeholder={config.periodPlaceholder}
               className={inputClass}
             />
           </div>
 
           <div>
-            <label htmlFor="edu-logo-file" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
+            <label htmlFor={`${idPrefix}-logo-file`} className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
               Upload Logo (otomatis WebP)
             </label>
             <input
-              id="edu-logo-file"
+              id={`${idPrefix}-logo-file`}
               type="file"
               accept="image/*"
               onChange={handleLogoUpload}
@@ -365,11 +366,11 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
           </div>
 
           <div>
-            <label htmlFor="edu-logo-url" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
+            <label htmlFor={`${idPrefix}-logo-url`} className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
               Atau Link / Path Logo
             </label>
             <input
-              id="edu-logo-url"
+              id={`${idPrefix}-logo-url`}
               type="text"
               value={form.logo}
               onChange={(e) => setForm((prev) => ({ ...prev, logo: e.target.value }))}
@@ -384,7 +385,7 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
             <div className="w-16 h-16 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-950 p-1.5 flex items-center justify-center overflow-hidden">
               <img
                 src={normalizeImageUrl(form.logo)}
-                alt="Preview logo institusi"
+                alt={config.logoPreviewAlt}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-contain"
               />
@@ -400,15 +401,15 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
         )}
 
         <div>
-          <label htmlFor="edu-desc" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
+          <label htmlFor={`${idPrefix}-desc`} className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
             Catatan Singkat (opsional)
           </label>
           <textarea
-            id="edu-desc"
+            id={`${idPrefix}-desc`}
             rows="3"
             value={form.description}
             onChange={(e) => setForm((prev) => ({ ...prev, description: e.target.value }))}
-            placeholder={"Tulis 1 poin per baris atau paragraf singkat, misalnya:\nWakil Ketua Ekstrakurikuler Jurnalistik\nAnggota Palang Merah Remaja (PMR)"}
+            placeholder={config.descriptionPlaceholder}
             className="w-full px-3.5 py-2.5 rounded-lg bg-stone-50 dark:bg-stone-950 border border-stone-300 dark:border-stone-700 text-stone-900 dark:text-stone-100 text-sm"
           />
         </div>
@@ -418,14 +419,14 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
           disabled={isSaving}
           className="px-6 py-3 min-h-12 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-sm font-semibold transition-colors"
         >
-          {isSaving ? 'Menyimpan...' : form.id ? 'Simpan Perubahan' : 'Tambah Pendidikan'}
+          {isSaving ? 'Menyimpan...' : form.id ? 'Simpan Perubahan' : config.submitLabel}
         </button>
       </form>
 
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-bold text-stone-900 dark:text-white">
-            Daftar Pendidikan ({educationList.length})
+            {config.listTitle} ({items.length})
           </h2>
           <div className="flex flex-wrap gap-2 text-xs">
             <button
@@ -433,17 +434,17 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
               onClick={handleDownload}
               className="min-h-11 px-3 py-2 rounded-lg border border-stone-300 dark:border-stone-700 font-semibold text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800"
             >
-              Download education.js
+              Download {config.downloadName}
             </button>
-            {hasLocalEduOverride && (
+            {hasLocalOverride && (
               <button
                 type="button"
                 onClick={() => {
-                  resetEducationToRepo();
+                  onResetToRepo();
                   savePendingLogos({});
                   setStatusMsg({
                     type: 'info',
-                    text: 'Daftar pendidikan dikembalikan ke versi bawaan repositori.',
+                    text: `Daftar ${config.noun} dikembalikan ke versi bawaan repositori.`,
                   });
                 }}
                 className="min-h-11 px-3 py-2 rounded-lg text-red-600 dark:text-red-400 font-semibold hover:underline"
@@ -454,23 +455,23 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
           </div>
         </div>
 
-        {educationList.length === 0 ? (
+        {items.length === 0 ? (
           <p className="text-sm text-stone-500 dark:text-stone-400 py-4 border-y border-stone-200 dark:border-stone-800">
-            Belum ada riwayat pendidikan yang ditambahkan.
+            {config.emptyText}
           </p>
         ) : (
           <div className="divide-y divide-stone-200 dark:divide-stone-800 border-y border-stone-200 dark:border-stone-800">
-            {educationList.map((edu) => (
+            {items.map((item) => (
               <div
-                key={edu.id}
+                key={item.id}
                 className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  {edu.logo && (
+                  {item.logo && (
                     <div className="w-11 h-11 rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-950 p-1 shrink-0 flex items-center justify-center overflow-hidden">
                       <img
-                        src={normalizeImageUrl(edu.logo)}
-                        alt={`Logo ${edu.institution}`}
+                        src={normalizeImageUrl(item.logo)}
+                        alt={`Logo ${item.institution}`}
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-contain"
                       />
@@ -478,10 +479,10 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
                   )}
                   <div className="min-w-0">
                     <h3 className="font-semibold text-stone-900 dark:text-white truncate">
-                      {edu.institution}
+                      {item.institution}
                     </h3>
                     <p className="text-xs text-stone-500 dark:text-stone-400 truncate mt-0.5">
-                      {[edu.degree, edu.period].filter(Boolean).join(' · ')}
+                      {[item.degree, item.period].filter(Boolean).join(' · ')}
                     </p>
                   </div>
                 </div>
@@ -491,12 +492,12 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
                     type="button"
                     onClick={() => {
                       setForm({
-                        id: edu.id,
-                        institution: edu.institution || '',
-                        degree: edu.degree || '',
-                        period: edu.period || '',
-                        logo: edu.logo || '',
-                        description: edu.description || '',
+                        id: item.id,
+                        institution: item.institution || '',
+                        degree: item.degree || '',
+                        period: item.period || '',
+                        logo: item.logo || '',
+                        description: item.description || '',
                       });
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
@@ -505,11 +506,11 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
                     Edit
                   </button>
 
-                  {confirmDeleteId === edu.id ? (
+                  {confirmDeleteId === item.id ? (
                     <>
                       <button
                         type="button"
-                        onClick={() => handleDelete(edu.id)}
+                        onClick={() => handleDelete(item.id)}
                         disabled={isSaving}
                         className="inline-flex items-center min-h-11 px-3 rounded-lg bg-red-600 text-white text-xs font-semibold hover:bg-red-700"
                       >
@@ -526,7 +527,7 @@ export default function AdminEducationSection({ auth, isDevServer, onSessionExpi
                   ) : (
                     <button
                       type="button"
-                      onClick={() => setConfirmDeleteId(edu.id)}
+                      onClick={() => setConfirmDeleteId(item.id)}
                       className="inline-flex items-center min-h-11 px-3 rounded-lg border border-red-200 dark:border-red-900/60 text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40"
                     >
                       Hapus

@@ -7,7 +7,7 @@ export const profileData = {
   photoUrl: 'Picture/Dafa Maulana.jpg',
   photoFallbackUrl: 'https://ui-avatars.com/api/?name=Dafa+Maulana&background=4f46e5&color=fff&size=256',
   bio: [
-    'Saya adalah seorang Guru Informatika, content creator, coder, serta dokumenter Mafindo Bogor. Fokus utama saya terletak pada desain visual dan pengembangan website untuk mendukung ekosistem pendidikan.',
+    'Saya adalah seorang Guru Informatika, content creator, coder, sekaligus aktif di Mafindo Bogor sejak 2024 dan menjabat sebagai Ketua Bidang Komunikasi dan Kampanye periode 2026 - 2029. Fokus utama saya terletak pada desain visual dan pengembangan website untuk mendukung ekosistem pendidikan.',
     'Saya memiliki hasrat yang kuat untuk terus mengeksplorasi teknologi baru seperti Artificial Intelligence (A.I), coding, dan ethical hacking. Saya percaya bahwa pembelajaran seumur hidup adalah kunci untuk tetap relevan, seringkali mengasah keahlian hingga larut malam.',
   ],
   contacts: {
