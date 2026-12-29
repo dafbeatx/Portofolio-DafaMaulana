@@ -16,7 +16,7 @@ export default function ProjectDetailPage() {
         </p>
         <Link
           to="/proyek"
-          className="inline-flex items-center min-h-[44px] px-5 py-2.5 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700"
+          className="inline-flex items-center min-h-11 px-5 py-2.5 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700"
         >
           Kembali ke Galeri Proyek
         </Link>
@@ -32,7 +32,7 @@ export default function ProjectDetailPage() {
         <div className="mb-6">
           <Link
             to="/proyek"
-            className="inline-flex items-center min-h-[44px] text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+            className="inline-flex items-center min-h-11 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
           >
             &larr; Kembali ke Galeri Proyek
           </Link>
@@ -178,7 +178,7 @@ export default function ProjectDetailPage() {
                               src={item.image}
                               alt={item.title}
                               loading="lazy"
-                              className="max-h-[400px] w-auto rounded-lg object-contain"
+                              className="max-h-100 w-auto rounded-lg object-contain"
                             />
                           </div>
                         )}
@@ -222,7 +222,7 @@ export default function ProjectDetailPage() {
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-[46px] px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors"
+                  className="inline-flex items-center min-h-12 px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors"
                 >
                   Buka Website
                 </a>
@@ -232,7 +232,7 @@ export default function ProjectDetailPage() {
                   href={project.youtubeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-[46px] px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors"
+                  className="inline-flex items-center min-h-12 px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors"
                 >
                   Tonton di YouTube
                 </a>
@@ -242,7 +242,7 @@ export default function ProjectDetailPage() {
                   href={project.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-[46px] px-5 py-2.5 rounded-lg border border-stone-300 dark:border-stone-700 text-stone-800 dark:text-stone-100 hover:bg-stone-100 dark:hover:bg-stone-800 text-sm font-semibold transition-colors"
+                  className="inline-flex items-center min-h-12 px-5 py-2.5 rounded-lg border border-stone-300 dark:border-stone-700 text-stone-800 dark:text-stone-100 hover:bg-stone-100 dark:hover:bg-stone-800 text-sm font-semibold transition-colors"
                 >
                   Lihat Repositori GitHub
                 </a>

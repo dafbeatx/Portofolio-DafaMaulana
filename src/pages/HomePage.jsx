@@ -39,13 +39,13 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
             <Link
               to="/proyek"
-              className="px-7 py-3 min-h-[46px] inline-flex items-center justify-center rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors"
+              className="px-7 py-3 min-h-12 inline-flex items-center justify-center rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors"
             >
               Lihat Karya
             </Link>
             <Link
               to="/kontak"
-              className="px-7 py-3 min-h-[46px] inline-flex items-center justify-center rounded-lg bg-white/90 dark:bg-stone-900/80 text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-stone-700 text-sm font-semibold hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
+              className="px-7 py-3 min-h-12 inline-flex items-center justify-center rounded-lg bg-white/90 dark:bg-stone-900/80 text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-stone-700 text-sm font-semibold hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
             >
               Hubungi Saya
             </Link>
@@ -66,7 +66,7 @@ export default function HomePage() {
             </div>
             <Link
               to="/proyek"
-              className="inline-flex items-center min-h-[44px] text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0"
+              className="inline-flex items-center min-h-11 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0"
             >
               Semua Proyek
             </Link>
@@ -89,7 +89,7 @@ export default function HomePage() {
                       width="1280"
                       height="720"
                       loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                      className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300"
                     />
                   </Link>
                 )}
@@ -110,7 +110,7 @@ export default function HomePage() {
                   <div className="flex flex-wrap items-center gap-4 pt-1">
                     <Link
                       to={`/proyek/${project.slug}`}
-                      className="inline-flex items-center min-h-[44px] text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                      className="inline-flex items-center min-h-11 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
                     >
                       Baca Studi Kasus
                     </Link>
@@ -119,7 +119,7 @@ export default function HomePage() {
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center min-h-[44px] text-sm font-medium text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white"
+                        className="inline-flex items-center min-h-11 text-sm font-medium text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white"
                       >
                         Buka Website
                       </a>
@@ -133,13 +133,13 @@ export default function HomePage() {
           <div className="mt-12 pt-6 border-t border-stone-200 dark:border-stone-800 flex flex-wrap items-center justify-between gap-4 text-sm">
             <Link
               to="/tentang"
-              className="inline-flex items-center min-h-[44px] font-medium text-stone-700 dark:text-stone-300 hover:text-indigo-600 dark:hover:text-indigo-400"
+              className="inline-flex items-center min-h-11 font-medium text-stone-700 dark:text-stone-300 hover:text-indigo-600 dark:hover:text-indigo-400"
             >
               Lihat Profil &amp; Peta Keahlian
             </Link>
             <Link
               to="/kontak"
-              className="inline-flex items-center min-h-[44px] font-medium text-stone-700 dark:text-stone-300 hover:text-indigo-600 dark:hover:text-indigo-400"
+              className="inline-flex items-center min-h-11 font-medium text-stone-700 dark:text-stone-300 hover:text-indigo-600 dark:hover:text-indigo-400"
             >
               Diskusi &amp; Kolaborasi
             </Link>

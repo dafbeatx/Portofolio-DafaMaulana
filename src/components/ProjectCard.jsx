@@ -35,7 +35,7 @@ export default function ProjectCard({ project }) {
               width="1280"
               height="720"
               loading="lazy"
-              className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+              className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300"
             />
           </Link>
         ) : project.link ? (
@@ -51,7 +51,7 @@ export default function ProjectCard({ project }) {
               width="1280"
               height="720"
               loading="lazy"
-              className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+              className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300"
             />
           </a>
         ) : (
@@ -103,7 +103,7 @@ export default function ProjectCard({ project }) {
           {project.caseStudy && (
             <Link
               to={`/proyek/${project.slug}`}
-              className="inline-flex items-center min-h-[44px] text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+              className="inline-flex items-center min-h-11 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
             >
               Studi Kasus
             </Link>
@@ -113,7 +113,7 @@ export default function ProjectCard({ project }) {
               href={actionUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center min-h-[44px] text-sm font-medium text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white"
+              className="inline-flex items-center min-h-11 text-sm font-medium text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white"
             >
               {actionLabel}
             </a>

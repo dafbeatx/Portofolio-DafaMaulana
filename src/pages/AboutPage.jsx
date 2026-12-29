@@ -71,7 +71,7 @@ export default function AboutPage({ isDark }) {
           <div className="mt-10 text-center">
             <Link
               to="/proyek"
-              className="inline-flex items-center min-h-[46px] px-6 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors"
+              className="inline-flex items-center min-h-12 px-6 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors"
             >
               Lihat Penerapannya di Galeri Proyek
             </Link>

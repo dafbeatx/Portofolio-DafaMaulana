@@ -50,8 +50,8 @@ export default function ProjectsPage() {
                       aria-pressed={selected}
                       className={
                         selected
-                          ? 'px-3.5 py-2 min-h-[44px] rounded-lg text-sm font-semibold bg-indigo-600 text-white transition-colors'
-                          : 'px-3.5 py-2 min-h-[44px] rounded-lg text-sm font-medium text-stone-600 dark:text-stone-300 hover:bg-stone-200/70 dark:hover:bg-stone-800 transition-colors'
+                          ? 'px-3.5 py-2 min-h-11 rounded-lg text-sm font-semibold bg-indigo-600 text-white transition-colors'
+                          : 'px-3.5 py-2 min-h-11 rounded-lg text-sm font-medium text-stone-600 dark:text-stone-300 hover:bg-stone-200/70 dark:hover:bg-stone-800 transition-colors'
                       }
                     >
                       {cat.label}
@@ -70,7 +70,7 @@ export default function ProjectsPage() {
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Cari proyek atau alat..."
-                  className="w-full sm:w-52 min-h-[44px] px-3.5 py-2 rounded-lg bg-white dark:bg-stone-900/90 border border-stone-200 dark:border-stone-700 text-sm text-stone-800 dark:text-stone-100 placeholder-stone-400"
+                  className="w-full sm:w-52 min-h-11 px-3.5 py-2 rounded-lg bg-white dark:bg-stone-900/90 border border-stone-200 dark:border-stone-700 text-sm text-stone-800 dark:text-stone-100 placeholder-stone-400"
                 />
               </div>
             </div>

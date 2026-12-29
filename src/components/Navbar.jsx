@@ -100,7 +100,7 @@ export default function Navbar({ isDark, onToggleTheme }) {
                 onClick={onToggleTheme}
                 aria-pressed={isDark}
                 aria-label={isDark ? 'Ubah ke mode terang' : 'Ubah ke mode gelap'}
-                className="p-2.5 min-w-[44px] min-h-[44px] rounded-full hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors flex items-center justify-center"
+                className="p-2.5 min-w-11 min-h-11 rounded-full hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors flex items-center justify-center"
               >
                 <ThemeIcon />
               </button>
@@ -112,7 +112,7 @@ export default function Navbar({ isDark, onToggleTheme }) {
                 onClick={onToggleTheme}
                 aria-pressed={isDark}
                 aria-label={isDark ? 'Ubah ke mode terang' : 'Ubah ke mode gelap'}
-                className="p-2.5 min-w-[44px] min-h-[44px] rounded-full hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors flex items-center justify-center"
+                className="p-2.5 min-w-11 min-h-11 rounded-full hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors flex items-center justify-center"
               >
                 <ThemeIcon />
               </button>
@@ -124,7 +124,7 @@ export default function Navbar({ isDark, onToggleTheme }) {
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"
                 aria-label="Buka menu navigasi"
-                className="text-stone-700 dark:text-stone-200 hover:text-indigo-600 px-3 py-2 min-h-[44px] rounded-lg border border-stone-200 dark:border-stone-700 text-sm font-medium flex items-center gap-1.5"
+                className="text-stone-700 dark:text-stone-200 hover:text-indigo-600 px-3 py-2 min-h-11 rounded-lg border border-stone-200 dark:border-stone-700 text-sm font-medium flex items-center gap-1.5"
               >
                 <span aria-hidden="true">☰</span>
                 <span>Menu</span>

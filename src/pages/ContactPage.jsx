@@ -116,7 +116,7 @@ export default function ContactPage() {
                         href={s.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center min-h-[44px] text-stone-700 dark:text-stone-300 hover:text-indigo-600 dark:hover:text-indigo-400"
+                        className="inline-flex items-center min-h-11 text-stone-700 dark:text-stone-300 hover:text-indigo-600 dark:hover:text-indigo-400"
                       >
                         {s.label}
                       </a>
@@ -149,7 +149,7 @@ export default function ContactPage() {
                       onChange={(e) => setName(e.target.value)}
                       required
                       placeholder="Nama lengkap"
-                      className="w-full min-h-[44px] px-3.5 py-2 rounded-lg bg-stone-50 dark:bg-stone-950 border border-stone-300 dark:border-stone-700 text-stone-900 dark:text-stone-100 text-sm"
+                      className="w-full min-h-11 px-3.5 py-2 rounded-lg bg-stone-50 dark:bg-stone-950 border border-stone-300 dark:border-stone-700 text-stone-900 dark:text-stone-100 text-sm"
                     />
                   </div>
                   <div>
@@ -166,7 +166,7 @@ export default function ContactPage() {
                       onChange={(e) => setEmail(e.target.value)}
                       required
                       placeholder="nama@email.com"
-                      className="w-full min-h-[44px] px-3.5 py-2 rounded-lg bg-stone-50 dark:bg-stone-950 border border-stone-300 dark:border-stone-700 text-stone-900 dark:text-stone-100 text-sm"
+                      className="w-full min-h-11 px-3.5 py-2 rounded-lg bg-stone-50 dark:bg-stone-950 border border-stone-300 dark:border-stone-700 text-stone-900 dark:text-stone-100 text-sm"
                     />
                   </div>
                 </div>
@@ -182,7 +182,7 @@ export default function ContactPage() {
                     id="message-topic"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-lg bg-stone-50 dark:bg-stone-950 border border-stone-300 dark:border-stone-700 text-stone-900 dark:text-stone-100 text-sm"
+                    className="w-full min-h-11 px-3.5 py-2 rounded-lg bg-stone-50 dark:bg-stone-950 border border-stone-300 dark:border-stone-700 text-stone-900 dark:text-stone-100 text-sm"
                   >
                     <option value="Produksi Video & Photography">Produksi Video &amp; Photography</option>
                     <option value="Desain Visual">Desain Visual</option>
@@ -212,14 +212,14 @@ export default function ContactPage() {
                 <div className="flex flex-col sm:flex-row gap-3 pt-1">
                   <button
                     type="submit"
-                    className="px-6 py-3 min-h-[46px] rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors"
+                    className="px-6 py-3 min-h-12 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors"
                   >
                     Kirim via Email
                   </button>
                   <button
                     type="button"
                     onClick={handleWhatsAppSend}
-                    className="px-6 py-3 min-h-[46px] rounded-lg bg-green-600 hover:bg-green-700 text-white font-semibold text-sm transition-colors"
+                    className="px-6 py-3 min-h-12 rounded-lg bg-green-600 hover:bg-green-700 text-white font-semibold text-sm transition-colors"
                   >
                     Kirim via WhatsApp
                   </button>
