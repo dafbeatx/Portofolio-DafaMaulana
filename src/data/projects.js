@@ -16,7 +16,8 @@
 export const projectCategories = [
   { id: 'all', label: 'Semua' },
   { id: 'web', label: 'Web & App' },
-  { id: 'video', label: 'Video & Foto' },
+  { id: 'video', label: 'Video' },
+  { id: 'foto', label: 'Foto' },
 ];
 
 export const projects = [
@@ -126,7 +127,7 @@ export const projects = [
     slug: 'video-hari-santri',
     title: 'Video Hari Santri',
     category: 'video',
-    categoryLabel: 'Video & Foto',
+    categoryLabel: 'Video',
     desc: 'Dokumentasi visual peringatan Hari Santri Nasional yang menangkap kekhidmatan upacara, kemeriahan perayaan, serta semangat para santri dalam menjaga tradisi.',
     tech: ['Capcut', 'Nikon D3100'],
     youtubeId: 'rR6xw9Fztng?si=BP7vmApm2hEVIixJ',
@@ -156,7 +157,7 @@ export const projects = [
     slug: 'video-dokumenter-kkn',
     title: 'Video Dokumenter KKN',
     category: 'video',
-    categoryLabel: 'Video & Foto',
+    categoryLabel: 'Video',
     desc: 'Dokumentasi lapangan kegiatan pengabdian masyarakat di Desa Curug, Jasinga, Bogor.',
     tech: ['Capcut', 'Nikon D3100', 'Canva'],
     youtubeId: '6PHsYmT0fXA',

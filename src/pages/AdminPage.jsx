@@ -12,8 +12,8 @@ import {
 
 const CATEGORY_OPTIONS = [
   { id: 'web', label: 'Web & App' },
-  { id: 'video', label: 'Video & Foto' },
-  { id: 'foto', label: 'Photography' },
+  { id: 'video', label: 'Video' },
+  { id: 'foto', label: 'Foto' },
   { id: 'desain', label: 'Desain Visual' },
 ];
 
@@ -716,7 +716,7 @@ export default function AdminPage() {
 
             <div>
               <label htmlFor="proj-gallery" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
-                Link Galeri Foto Tambahan (opsional, 1 link per baris untuk Photography)
+                Link Galeri Foto Tambahan (opsional, 1 link per baris untuk kategori Foto)
               </label>
               <textarea
                 id="proj-gallery"
