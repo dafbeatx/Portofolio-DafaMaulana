@@ -25,6 +25,26 @@ export const projectCategories = [
 
 export const projects = [
   {
+    "id": 8,
+    "slug": "undangan-digital-fitri-irwan-aurovia-creative",
+    "title": "Undangan Digital Fitri & Irwan (Aurovia Creative)",
+    "category": "web",
+    "categoryLabel": "Web & App",
+    "desc": "Website undangan pernikahan digital interaktif untuk Fitri & Irwan di bawah lini kreatif Aurovia Creative, dirancang agar mudah dibuka dan responsif di layar ponsel maupun desktop.",
+    "tech": [
+      "Web App",
+      "Responsive UI",
+      "Vercel"
+    ],
+    "youtubeId": null,
+    "youtubeUrl": null,
+    "image": "Picture/thumb-undangan-aurovia.webp",
+    "gallery": [],
+    "link": "https://fitri-dan-irwan-of-aurovia-creative.vercel.app/",
+    "repoUrl": null,
+    "caseStudy": null
+  },
+  {
     "id": 7,
     "slug": "galeri-fotografi-dokumentasi-event",
     "title": "Galeri Fotografi: Dokumentasi, Event & Arsitektur",

@@ -133,7 +133,9 @@ export default function HomePage() {
                         ? 'Baca Studi Kasus'
                         : project.youtubeId
                         ? 'Putar Video'
-                        : 'Lihat Galeri'}
+                        : project.gallery?.length
+                        ? 'Lihat Galeri'
+                        : 'Lihat Detail'}
                     </Link>
                     {project.youtubeUrl && (
                       <a
