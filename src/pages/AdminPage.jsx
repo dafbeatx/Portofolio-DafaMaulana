@@ -108,6 +108,9 @@ export default function AdminPage() {
   const [confirmDeleteId, setConfirmDeleteId] = useState(null);
   const [statusMsg, setStatusMsg] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
+  const [aiNotes, setAiNotes] = useState('');
+  const [isGeneratingAi, setIsGeneratingAi] = useState(false);
+  const [caseStudyOpen, setCaseStudyOpen] = useState(false);
 
   const isDevServer = import.meta.env.DEV;
 
@@ -131,6 +134,70 @@ export default function AdminPage() {
 
   const handleLoginSuccess = (authPayload) => {
     setAuth(authPayload);
+  };
+
+  const handleGenerateCaseStudy = async () => {
+    if (!form.title.trim() || !form.desc.trim()) {
+      setStatusMsg({
+        type: 'error',
+        text: 'Isi Judul Proyek dan Deskripsi Singkat dulu sebelum menyusun studi kasus dengan Groq AI.',
+      });
+      return;
+    }
+
+    setIsGeneratingAi(true);
+    setStatusMsg(null);
+    try {
+      const headers = { 'Content-Type': 'application/json' };
+      if (isDevServer && auth?.mode === 'dev') {
+        headers['x-local-dev-admin'] = '1';
+      }
+
+      const res = await fetch('/api/admin-generate-case-study', {
+        method: 'POST',
+        headers,
+        credentials: 'include',
+        body: JSON.stringify({
+          title: form.title,
+          categoryLabel: form.categoryLabel,
+          desc: form.desc,
+          tech: form.techInput,
+          notes: aiNotes,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        if (res.status === 401) setAuth(null);
+        throw new Error(data.error || 'Gagal menyusun studi kasus dengan Groq AI.');
+      }
+
+      const cs = data.caseStudy || {};
+      setForm((prev) => ({
+        ...prev,
+        role: cs.role || prev.role,
+        goals: cs.goals || prev.goals,
+        context: cs.context || prev.context,
+        problem: cs.problem || prev.problem,
+        problemSource: cs.problemSource || prev.problemSource,
+        framework: cs.framework || prev.framework,
+        userNeedsInput: Array.isArray(cs.userNeeds) ? cs.userNeeds.join('\n') : prev.userNeedsInput,
+        requirementsInput: Array.isArray(cs.requirements)
+          ? cs.requirements.join('\n')
+          : prev.requirementsInput,
+        solution: cs.solution || prev.solution,
+        challenge: cs.challenge || prev.challenge,
+        impact: cs.impact || prev.impact,
+      }));
+      setCaseStudyOpen(true);
+      setStatusMsg({
+        type: 'success',
+        text: 'Draf studi kasus disusun oleh Groq AI. Periksa atau edit isinya sebelum menyimpan proyek.',
+      });
+    } catch (err) {
+      setStatusMsg({ type: 'error', text: err.message });
+    } finally {
+      setIsGeneratingAi(false);
+    }
   };
 
   const handleLogout = async () => {
@@ -684,11 +751,39 @@ export default function AdminPage() {
             </div>
           </div>
 
-          <details className="pt-2 border-t border-stone-200 dark:border-stone-800">
+          <details
+            open={caseStudyOpen}
+            onToggle={(e) => setCaseStudyOpen(e.currentTarget.open)}
+            className="pt-2 border-t border-stone-200 dark:border-stone-800"
+          >
             <summary className="text-sm font-semibold text-indigo-600 dark:text-indigo-400 py-2">
-              Tambah Detail Studi Kasus (Opsional)
+              Tambah Detail Studi Kasus (Opsional / Dibantu Groq AI)
             </summary>
             <div className="mt-4 space-y-4">
+              <div className="p-4 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 space-y-3">
+                <div>
+                  <label htmlFor="ai-notes" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
+                    Catatan Fakta untuk Groq AI (opsional)
+                  </label>
+                  <textarea
+                    id="ai-notes"
+                    rows="2"
+                    value={aiNotes}
+                    onChange={(e) => setAiNotes(e.target.value)}
+                    placeholder="Contoh: Dipakai oleh guru kelas X, masalah awal format nilai berantakan, kendala waktu pengerjaan..."
+                    className="w-full px-3.5 py-2 rounded-lg bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-stone-900 dark:text-stone-100 text-sm"
+                  />
+                </div>
+                <button
+                  type="button"
+                  disabled={isGeneratingAi}
+                  onClick={handleGenerateCaseStudy}
+                  className="min-h-11 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  {isGeneratingAi ? 'Menyusun dengan Groq AI...' : 'Susun Studi Kasus dengan Groq AI'}
+                </button>
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="cs-role" className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">

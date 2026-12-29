@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sessionHandler from './api/admin-session.js';
 import loginHandler from './api/admin-login.js';
 import saveHandler from './api/admin-save.js';
+import generateCaseStudyHandler from './api/admin-generate-case-study.js';
 
 function attachNodeResHelpers(res) {
   res.status = (code) => {
@@ -38,6 +39,11 @@ function localAdminPlugin() {
       );
       server.middlewares.use('/api/admin-save', (req, res) =>
         saveHandler(req, attachNodeResHelpers(res))
+      );
+      server.middlewares.use('/api/admin-generate-case-study', (req, res) =>
+        generateCaseStudyHandler(req, attachNodeResHelpers(res), {
+          allowDevBypass: req.headers['x-local-dev-admin'] === '1',
+        })
       );
 
       server.middlewares.use('/__admin/save-projects', (req, res, next) => {
