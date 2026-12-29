@@ -98,7 +98,7 @@ export function SkillsRadarChart({ isDark }) {
             angleLines: { color: colors.angleLines },
             grid: { color: colors.grid },
             pointLabels: {
-              font: { size: 12, family: "'Inter', sans-serif" },
+              font: { size: 12, family: "'Montserrat', sans-serif" },
               color: colors.text,
             },
             ticks: {
