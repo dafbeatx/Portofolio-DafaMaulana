@@ -6,14 +6,11 @@
 
 export const organizationList = [
   {
-    id: 1,
-    institution: 'Mafindo Bogor',
-    degree: 'Ketua Bidang Komunikasi dan Kampanye (Periode 2026 - 2029)',
-    period: '2024 - Sekarang',
-    logo: null,
-    description: [
-      'Bergabung sejak 2024 (awal bertugas sebagai tim dokumenter).',
-      'Menjabat Ketua Bidang Komunikasi dan Kampanye periode 2026 - 2029.',
-    ].join('\n'),
-  },
+    "id": 1,
+    "institution": "Mafindo Bogor",
+    "degree": "Ketua Bidang Komunikasi dan Kampanye (Periode 2026 - 2029)",
+    "period": "2024 - Sekarang",
+    "logo": "Picture/org-images.webp",
+    "description": "Bergabung sejak 2024 (awal bertugas sebagai tim dokumenter).\nMenjabat Ketua Bidang Komunikasi dan Kampanye periode 2026 - 2029."
+  }
 ];
